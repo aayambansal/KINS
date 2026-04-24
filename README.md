@@ -140,7 +140,7 @@ Rankings are stable across mild, default, and severe cost regime variants (Appen
 ```bibtex
 @inproceedings{bansal2026knowing,
   title={Knowing Is Not Saying: Hidden States Encode Epistemic Actions That Prompts Fail to Elicit},
-  author={Bansal, Aayam},
+  author={Anonymous Authors},
   booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
   year={2026}
 }
