@@ -472,6 +472,24 @@ We have demonstrated a within-model extraction failure for typed epistemic actio
 \newpage
 \appendix
 
+\section{Code and Data Availability}
+\label{app:code}
+
+All code, data, and trained probe weights are publicly available at:
+
+\begin{center}
+\url{https://anonymous.4open.science/r/KINS-A98E}
+\end{center}
+
+\noindent The repository includes:
+\begin{itemize}[nosep,leftmargin=*]
+    \item \textbf{Benchmark}: 335 annotated queries (204 train / 32 calibration / 99 test) in JSON format, with gold actions, acceptable alternatives, category labels, and difficulty annotations.
+    \item \textbf{Probing pipeline}: Hidden-state extraction, nested cross-validation probe training, permutation testing, and evaluation scripts for all 23 models.
+    \item \textbf{Baselines}: LoRA finetuning, few-shot prompting, constrained output, logprob mapping, semantic entropy, and encoder (DeBERTa) baselines.
+    \item \textbf{Analysis}: Logit-lens, lexical ablation, grouped cross-validation, utility sensitivity, and figure generation scripts.
+    \item \textbf{Utility framework}: State-conditional utility matrices (mild, default, severe) and expected utility computation.
+\end{itemize}
+
 \section{System Architecture and Additional Diagrams}
 \label{app:architecture}
 
