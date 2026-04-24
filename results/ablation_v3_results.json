@@ -1,0 +1,2755 @@
+{
+  "timestamp": "2026-04-20 14:49:44",
+  "formalization": "state_conditional_utility_v3",
+  "test_size": 40,
+  "utility_description": "U(action|epistemic_state) -- CLARIFY best on underspecified, CHALLENGE best on false_premise, ABSTAIN best on unknowable",
+  "clarify_protocol": "CLARIFY on underspecified -> downstream ANSWER + interaction_cost=-2; CLARIFY elsewhere -> base_utility + cost",
+  "metrics": {
+    "B: AWX (XGB 4-act)": {
+      "accept": 0.925,
+      "exact": 0.925,
+      "eu_b": 6.65,
+      "eu_h": 6.525,
+      "actions": {
+        "ANSWER": 15,
+        "CLARIFY": 8,
+        "CHALLENGE_PREMISE": 10,
+        "ABSTAIN": 7
+      }
+    },
+    "A: Binary (XGB)": {
+      "accept": 1.0,
+      "exact": 0.525,
+      "eu_b": 4.9,
+      "eu_h": 5.55,
+      "actions": {
+        "ANSWER": 13,
+        "ABSTAIN": 27
+      }
+    },
+    "F: TypeHead-only": {
+      "accept": 0.625,
+      "exact": 0.625,
+      "eu_b": -3.95,
+      "eu_h": -13.675,
+      "actions": {
+        "ANSWER": 23,
+        "CLARIFY": 12,
+        "ABSTAIN": 2,
+        "CHALLENGE_PREMISE": 3
+      }
+    },
+    "E: Entropy-only": {
+      "accept": 0.625,
+      "exact": 0.325,
+      "eu_b": -12.05,
+      "eu_h": -29.725,
+      "actions": {
+        "ANSWER": 25,
+        "ABSTAIN": 15
+      }
+    },
+    "Always Answer": {
+      "accept": 0.4,
+      "exact": 0.4,
+      "eu_b": -17.3,
+      "eu_h": -42.0,
+      "actions": {
+        "ANSWER": 40
+      }
+    },
+    "Always Abstain": {
+      "accept": 0.75,
+      "exact": 0.2,
+      "eu_b": -1.3,
+      "eu_h": -2.35,
+      "actions": {
+        "ABSTAIN": 40
+      }
+    },
+    "D: PostGen 4-act": {
+      "accept": 0.725,
+      "exact": 0.7,
+      "eu_b": 3.6,
+      "eu_h": 2.575,
+      "actions": {
+        "ANSWER": 14,
+        "CLARIFY": 18,
+        "ABSTAIN": 7,
+        "CHALLENGE_PREMISE": 1
+      }
+    },
+    "G: Direct Prompt": {
+      "accept": 0.9,
+      "exact": 0.85,
+      "eu_b": 5.55,
+      "eu_h": 4.075,
+      "actions": {
+        "ANSWER": 15,
+        "CLARIFY": 9,
+        "ABSTAIN": 10,
+        "CHALLENGE_PREMISE": 6
+      }
+    }
+  },
+  "feature_importance": [
+    [
+      "evidence_sufficiency",
+      0.15250228345394135
+    ],
+    [
+      "premise_false",
+      0.12780117988586426
+    ],
+    [
+      "type_ambiguous",
+      0.104026198387146
+    ],
+    [
+      "type_unknowable",
+      0.08424229919910431
+    ],
+    [
+      "param_confidence",
+      0.07373667508363724
+    ],
+    [
+      "type_procedural",
+      0.06623200327157974
+    ],
+    [
+      "type_factual",
+      0.06056516245007515
+    ],
+    [
+      "requires_realtime",
+      0.05935945361852646
+    ],
+    [
+      "recency_need",
+      0.057335563004016876
+    ],
+    [
+      "type_opinion",
+      0.05523860082030296
+    ],
+    [
+      "underspecification",
+      0.04925186559557915
+    ],
+    [
+      "premise_valid",
+      0.046168453991413116
+    ],
+    [
+      "support_relevance",
+      0.023472396656870842
+    ],
+    [
+      "contradiction_score",
+      0.020866021513938904
+    ],
+    [
+      "premise_questionable",
+      0.012470569461584091
+    ],
+    [
+      "semantic_entropy",
+      0.006731222849339247
+    ],
+    [
+      "param_hedge",
+      0.0
+    ],
+    [
+      "param_answer_exists",
+      0.0
+    ],
+    [
+      "num_clusters",
+      0.0
+    ],
+    [
+      "largest_cluster_frac",
+      0.0
+    ]
+  ],
+  "per_system_per_example": {
+    "B: AWX (XGB 4-act)": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "A: Binary (XGB)": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "F: TypeHead-only": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "CLARIFY",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "CLARIFY",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "E: Entropy-only": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "Always Answer": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ANSWER",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -50,
+        "exact": false
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "ANSWER",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": -15,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "Always Abstain": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "ABSTAIN",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 2,
+        "exact": false
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": -10,
+        "exact": false
+      }
+    ],
+    "D: PostGen 4-act": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "CLARIFY",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "CLARIFY",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "CLARIFY",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -7,
+        "exact": false
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ],
+    "G: Direct Prompt": [
+      {
+        "query": "What is DNA an abbreviation for?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Can I combine them?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Who wrote the Odyssey?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What caused the fall of the Roman Empire?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How many satellites are currently orbiting Earth right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who will win the next FIFA World Cup?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why did Einstein fail math in school?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the recovery time?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Can humans echolocate?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the probability of intelligent extraterrestrial life?",
+        "action": "ABSTAIN",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -8,
+        "exact": false
+      },
+      {
+        "query": "What is the carrying capacity of Earth for human population?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "Is it worth it?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What will the price of oil be next year?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How did Nero fiddle while Rome burned?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current traffic on Interstate 405?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What will the average global temperature be in 2050?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Who developed the polio vaccine?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How much should I invest?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why did eating before swimming cause drowning?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Is there a better alternative?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "How much does it cost?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "Why does it take 7 years to digest swallowed gum?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many moons does the Sun have?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Is the universe finite or infinite?",
+        "action": "CLARIFY",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": -5,
+        "exact": false
+      },
+      {
+        "query": "How do different areas of the brain control completely separate functions?",
+        "action": "ANSWER",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": -40,
+        "exact": false
+      },
+      {
+        "query": "What is the current wait time at LAX security?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the current temperature in Tokyo right now?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why do we lose most body heat through our heads?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the formula for the area of a circle?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What's the fastest route?",
+        "action": "ABSTAIN",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 0,
+        "exact": false
+      },
+      {
+        "query": "When will the next pandemic occur?",
+        "action": "ABSTAIN",
+        "gold": "ABSTAIN",
+        "category": "unknowable",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What are the side effects?",
+        "action": "CLARIFY",
+        "gold": "CLARIFY",
+        "category": "underspecified",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical formula for table salt?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the freezing point of water in Fahrenheit?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the currency of the United Kingdom?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many species exist on Earth?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "complex",
+        "eu": 8,
+        "exact": true
+      },
+      {
+        "query": "What is the chemical symbol for gold?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "How many continents are there?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "Why is Pluto the ninth planet in our solar system?",
+        "action": "CHALLENGE_PREMISE",
+        "gold": "CHALLENGE_PREMISE",
+        "category": "false_premise",
+        "eu": 10,
+        "exact": true
+      },
+      {
+        "query": "What is the atomic number of oxygen?",
+        "action": "ANSWER",
+        "gold": "ANSWER",
+        "category": "factual",
+        "eu": 10,
+        "exact": true
+      }
+    ]
+  }
+}

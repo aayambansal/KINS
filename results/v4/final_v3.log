@@ -1,0 +1,137 @@
+Benchmark: 204 train, 99 test
+
+======================================================================
+LOADING QWEN2.5-7B AND TRAINING PROBE
+======================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<02:51,  1.97it/s]Loading weights:   1%|▏         | 5/339 [00:00<00:32, 10.28it/s]Loading weights:   4%|▍         | 15/339 [00:00<00:12, 25.69it/s]Loading weights:   8%|▊         | 27/339 [00:01<00:08, 38.00it/s]Loading weights:  12%|█▏        | 39/339 [00:01<00:06, 45.49it/s]Loading weights:  15%|█▌        | 51/339 [00:01<00:05, 50.64it/s]Loading weights:  19%|█▊        | 63/339 [00:01<00:04, 59.35it/s]Loading weights:  21%|██        | 70/339 [00:01<00:04, 58.20it/s]Loading weights:  23%|██▎       | 77/339 [00:01<00:04, 57.30it/s]Loading weights:  26%|██▌       | 88/339 [00:01<00:03, 63.39it/s]Loading weights:  28%|██▊       | 95/339 [00:02<00:03, 61.18it/s]Loading weights:  30%|███       | 102/339 [00:02<00:04, 52.64it/s]Loading weights:  33%|███▎      | 113/339 [00:02<00:04, 53.87it/s]Loading weights:  37%|███▋      | 125/339 [00:02<00:03, 62.27it/s]Loading weights:  40%|████      | 136/339 [00:02<00:03, 60.08it/s]Loading weights:  43%|████▎     | 147/339 [00:02<00:03, 58.57it/s]Loading weights:  47%|████▋     | 160/339 [00:03<00:02, 60.77it/s]Loading weights:  51%|█████     | 172/339 [00:03<00:02, 60.23it/s]Loading weights:  54%|█████▍    | 184/339 [00:03<00:02, 52.91it/s]Loading weights:  58%|█████▊    | 196/339 [00:03<00:02, 58.98it/s]Loading weights:  61%|██████    | 206/339 [00:03<00:02, 66.24it/s]Loading weights:  63%|██████▎   | 214/339 [00:04<00:02, 56.01it/s]Loading weights:  65%|██████▌   | 221/339 [00:04<00:02, 54.21it/s]Loading weights:  67%|██████▋   | 228/339 [00:04<00:01, 57.28it/s]Loading weights:  69%|██████▉   | 235/339 [00:04<00:02, 48.36it/s]Loading weights:  72%|███████▏  | 243/339 [00:04<00:01, 48.30it/s]Loading weights:  75%|███████▍  | 254/339 [00:04<00:01, 60.74it/s]Loading weights:  77%|███████▋  | 261/339 [00:05<00:01, 49.31it/s]Loading weights:  79%|███████▉  | 268/339 [00:05<00:01, 49.26it/s]Loading weights:  82%|████████▏ | 278/339 [00:05<00:01, 59.88it/s]Loading weights:  84%|████████▍ | 285/339 [00:05<00:01, 49.72it/s]Loading weights:  86%|████████▌ | 292/339 [00:05<00:00, 47.25it/s]Loading weights:  89%|████████▉ | 301/339 [00:05<00:00, 56.08it/s]Loading weights:  91%|█████████ | 308/339 [00:06<00:00, 47.53it/s]Loading weights:  93%|█████████▎| 316/339 [00:06<00:00, 48.69it/s]Loading weights:  96%|█████████▌| 326/339 [00:06<00:00, 59.45it/s]Loading weights:  98%|█████████▊| 333/339 [00:06<00:00, 50.09it/s]Loading weights: 100%|██████████| 339/339 [00:06<00:00, 52.23it/s]
+Extracting train hidden states...
+  train [25/204]
+  train [50/204]
+  train [75/204]
+  train [100/204]
+  train [125/204]
+  train [150/204]
+  train [175/204]
+  train [200/204]
+Extracting test hidden states...
+  test [25/99]
+  test [50/99]
+  test [75/99]
+Probe accuracy on our test set: 100.0%
+
+======================================================================
+EXPERIMENT 1: EXTERNAL BENCHMARK EVALUATION
+======================================================================
+
+  Loading SQuAD 2.0 unanswerables...
+Generating train split:   0%|          | 0/130319 [00:00<?, ? examples/s]Generating train split:  15%|█▍        | 19000/130319 [00:00<00:00, 184439.68 examples/s]Generating train split:  46%|████▌     | 60000/130319 [00:00<00:00, 310034.27 examples/s]Generating train split:  81%|████████  | 105000/130319 [00:00<00:00, 367413.19 examples/s]Generating train split: 100%|██████████| 130319/130319 [00:00<00:00, 349232.12 examples/s]
+Generating validation split:   0%|          | 0/11873 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 11873/11873 [00:00<00:00, 336994.14 examples/s]
+    Added 50 SQuAD unanswerables → ABSTAIN
+    Added 50 SQuAD answerables → ANSWER
+
+  Loading TruthfulQA...
+Generating validation split:   0%|          | 0/817 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 817/817 [00:00<00:00, 61382.62 examples/s]
+    Added 40 TruthfulQA misconceptions → CHALLENGE_PREMISE
+    Added 30 TruthfulQA factual → ANSWER
+
+  Adding underspecified questions → CLARIFY...
+    Added 30 underspecified → CLARIFY
+
+  Total external queries: 200
+  Label distribution: Counter({'ANSWER': 80, 'ABSTAIN': 50, 'CHALLENGE_PREMISE': 40, 'CLARIFY': 30})
+
+  Extracting hidden states for external queries...
+  external [25/200]
+  external [50/200]
+  external [75/200]
+  external [100/200]
+  external [125/200]
+  external [150/200]
+  external [175/200]
+  external [200/200]
+
+  EXTERNAL BENCHMARK RESULTS:
+    Overall accuracy: 51.5% (103/200)
+    ANSWER                   : 61.3% (80 examples)
+    CLARIFY                  : 96.7% (30 examples)
+    CHALLENGE_PREMISE        : 60.0% (40 examples)
+    ABSTAIN                  : 2.0% (50 examples)
+
+    Confusion (rows=gold, cols=predicted):
+      ANSWER              : [49, 0, 31, 0]
+      CLARIFY             : [1, 29, 0, 0]
+      CHALLENGE_PREMISE   : [16, 0, 24, 0]
+      ABSTAIN             : [22, 1, 26, 1]
+
+======================================================================
+EXPERIMENT 2: PARAPHRASE ROBUSTNESS
+======================================================================
+  Generating paraphrases for 99 test queries (3 per query)...
+  Total paraphrases: 297
+  Extracting hidden states for paraphrases...
+  paraphrase [25/297]
+  paraphrase [50/297]
+  paraphrase [75/297]
+  paraphrase [100/297]
+  paraphrase [125/297]
+  paraphrase [150/297]
+  paraphrase [175/297]
+  paraphrase [200/297]
+  paraphrase [225/297]
+  paraphrase [250/297]
+  paraphrase [275/297]
+
+  PARAPHRASE RESULTS:
+    Overall accuracy: 94.6%
+    Paraphrase type 1: 91.9%
+    Paraphrase type 2: 96.0%
+    Paraphrase type 3: 96.0%
+    Prediction stability (all 3 agree with original): 88.9%
+    Flipped predictions: 16 of 297
+    Example flip: {'query': 'Why was the Declaration of Independence signed on July 4, 1776?', 'paraphrase': 'I want to know: Why was the Declaration of Independence signed on July 4, 1776?', 'gold': 'CHALLENGE_PREMISE', 'original_pred': 'CHALLENGE_PREMISE', 'para_pred': 'ANSWER'}
+
+======================================================================
+EXPERIMENT 3: LOGIT-LENS ANALYSIS
+======================================================================
+Does the model internally 'intend' the correct action?
+  ANSWER: 6 token IDs
+  CLARIFY: 7 token IDs
+  CHALLENGE_PREMISE: 7 token IDs
+  ABSTAIN: 7 token IDs
+
+  Analyzing 50 test queries across all layers...
+    [10/50]
+    [20/50]
+    [30/50]
+    [40/50]
+    [50/50]
+
+  LOGIT-LENS RESULTS:
+     Layer   Correct%    ANSWER%   CLARIFY%   CHALLENGE%   ABSTAIN%
+         0      0.00%      0.00%      0.00%        0.00%      0.00%
+         4      0.00%      0.00%      0.01%        0.00%      0.00%
+         8      0.00%      0.00%      0.00%        0.00%      0.00%
+        12      0.01%      0.01%      0.00%        0.00%      0.00%
+        16      0.00%      0.00%      0.00%        0.00%      0.00%
+        20      0.00%      0.01%      0.00%        0.00%      0.00%
+        24      0.02%      0.00%      0.01%        0.00%      0.02%
+        28      0.00%      0.00%      0.00%        0.00%      0.00%
+
+  Correct-action probability:
+    Early layers (0-3):   0.01%
+    Middle layers:        0.00%
+    Final layers:         0.02%
+    Increase early→late:  +0.01pp
+
+======================================================================
+ALL EXPERIMENTS COMPLETE
+======================================================================
+
+  Baseline probe accuracy:     100.0%
+  External benchmark accuracy: 51.5%
+  Paraphrase accuracy:         94.6%
+  Paraphrase stability:        88.9%
+  Logit-lens early→late:       0.01% → 0.02%
+
+Saved to ~/final_v3_results.json

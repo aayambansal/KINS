@@ -1,0 +1,45 @@
+Hidden states: train=(204, 3584), test=(99, 3584)
+Label distribution (train): {np.int64(2): 56, np.int64(0): 85, np.int64(3): 34, np.int64(1): 29}
+Label distribution (test): {np.int64(0): 42, np.int64(2): 27, np.int64(3): 16, np.int64(1): 14}
+
+======================================================================
+TEST 1: Stratified K-Fold Cross-Validation
+======================================================================
+  3-fold CV: LogReg=94.6% +/- 3.0% | XGB=91.7% +/- 1.8%
+    Folds: LR=['91%', '94%', '99%'] | XGB=['90%', '94%', '91%']
+  5-fold CV: LogReg=95.6% +/- 2.8% | XGB=93.6% +/- 2.0%
+    Folds: LR=['93%', '95%', '93%', '100%', '98%'] | XGB=['93%', '93%', '93%', '98%', '92%']
+  10-fold CV: LogReg=96.6% +/- 2.2% | XGB=93.2% +/- 5.0%
+    Folds: LR=['95%', '95%', '95%', '95%', '95%', '95%', '100%', '100%', '100%', '95%'] | XGB=['95%', '95%', '86%', '90%', '85%', '95%', '90%', '100%', '100%', '95%']
+
+======================================================================
+TEST 2: Random Label Baseline (hidden states with shuffled labels)
+======================================================================
+  Random label test accuracy: 32.4% +/- 7.0%
+  Range: [18.2%, 42.4%]
+  Real label test accuracy: 98.0%
+  Chance level (4 classes): 25%
+  -> Hidden states ARE informative
+
+======================================================================
+TEST 3: PCA Dimension Reduction
+======================================================================
+  d=  10: train=100.0% test=96.0% gap=+4.0% | exact=96.0% EU=+8.1
+  d=  25: train=100.0% test=93.9% gap=+6.1% | exact=93.9% EU=+7.3
+  d=  50: train=100.0% test=97.0% gap=+3.0% | exact=97.0% EU=+7.8
+  d= 100: train=100.0% test=98.0% gap=+2.0% | exact=98.0% EU=+8.1
+  d= 200: train=100.0% test=99.0% gap=+1.0% | exact=99.0% EU=+9.1
+Traceback (most recent call last):
+  File "/home/ubuntu/validate_probe.py", line 113, in <module>
+    h_train_pca = pca.fit_transform(train_h)
+  File "/home/ubuntu/awx_env/lib/python3.10/site-packages/sklearn/utils/_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "/home/ubuntu/awx_env/lib/python3.10/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/home/ubuntu/awx_env/lib/python3.10/site-packages/sklearn/decomposition/_pca.py", line 466, in fit_transform
+    U, S, _, X, x_is_centered, xp = self._fit(X)
+  File "/home/ubuntu/awx_env/lib/python3.10/site-packages/sklearn/decomposition/_pca.py", line 540, in _fit
+    return self._fit_full(X, n_components, xp, is_array_api_compliant)
+  File "/home/ubuntu/awx_env/lib/python3.10/site-packages/sklearn/decomposition/_pca.py", line 554, in _fit_full
+    raise ValueError(
+ValueError: n_components=500 must be between 0 and min(n_samples, n_features)=204 with svd_solver='full'

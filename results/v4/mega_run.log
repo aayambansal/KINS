@@ -1,0 +1,918 @@
+Loading data...
+Train: 204, Test: 99
+Label dist (train): {2: 56, 0: 85, 3: 34, 1: 29}
+Label dist (test): {0: 42, 2: 27, 3: 16, 1: 14}
+Majority class (train): (0, 85)
+Majority class rate on test: 42.4%
+
+================================================================================
+EXPERIMENT 1: NESTED CROSS-VALIDATION
+Proper hyperparameter selection WITHOUT test-set peeking
+================================================================================
+
+================================================================================
+EXPERIMENT 2: HIDDEN-STATE EXTRACTION — MODEL ZOO
+================================================================================
+
+================================================================================
+MODEL: Qwen2.5-0.5B (Qwen/Qwen2.5-0.5B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-0.5B-Instruct for train...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 266/290 [00:00<00:00, 2630.78it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2667.14it/s]
+    train [50/204] (3s)
+    train [100/204] (5s)
+    train [150/204] (6s)
+    train [200/204] (8s)
+    Done in 8s. Dim=896, Params=0.49B
+
+  Loading Qwen/Qwen2.5-0.5B-Instruct for test...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 208/290 [00:00<00:00, 2075.06it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2237.64it/s]
+    test [50/99] (2s)
+    Done in 3s. Dim=896, Params=0.49B
+  Qwen2.5-0.5B Probe (nested CV):
+    Best C (inner CV): 0.5, Inner CV: 89.2%
+    Outer 5-fold CV: 89.2% +/- 5.0%
+    Locked test: Exact=99.0%, EU=+8.8, Hard=100.0%
+    All C results: {'0.001': 0.9292929292929293, '0.005': 0.9797979797979798, '0.01': 0.9797979797979798, '0.05': 0.98989898989899, '0.1': 0.98989898989899, '0.5': 0.98989898989899, '1.0': 0.98989898989899, '5.0': 0.9797979797979798, '10.0': 0.9797979797979798}
+    PCA: {3: 0.6767676767676768, 5: 0.696969696969697, 10: 0.9393939393939394, 25: 0.9090909090909091, 50: 0.9595959595959596, 100: 0.9797979797979798, 200: 0.98989898989899}
+    Pooling: {'last4_lasttoken': 0.98989898989899, 'lastlayer_lasttoken': 0.98989898989899, 'last4_meantoken': 0.898989898989899, 'mid4_lasttoken': 0.9696969696969697, 'alllayers_lasttoken': 0.98989898989899}
+    Permutation: mean=30.5%, p=0.0000
+
+================================================================================
+MODEL: Qwen2.5-1.5B (Qwen/Qwen2.5-1.5B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-1.5B-Instruct for train...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 635.74it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 943.88it/s]Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 1058.64it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1025.49it/s]
+    train [50/204] (8s)
+    train [100/204] (10s)
+    train [150/204] (12s)
+    train [200/204] (13s)
+    Done in 13s. Dim=1536, Params=1.54B
+
+  Loading Qwen/Qwen2.5-1.5B-Instruct for test...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:00, 729.32it/s]Loading weights:  59%|█████▉    | 199/338 [00:00<00:00, 1017.81it/s]Loading weights:  95%|█████████▍| 321/338 [00:00<00:00, 1103.85it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1069.79it/s]
+    test [50/99] (2s)
+    Done in 4s. Dim=1536, Params=1.54B
+  Qwen2.5-1.5B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 93.1%
+    Outer 5-fold CV: 93.1% +/- 5.2%
+    Locked test: Exact=96.0%, EU=+7.7, Hard=97.1%
+    All C results: {'0.001': 0.9494949494949495, '0.005': 0.9494949494949495, '0.01': 0.9595959595959596, '0.05': 0.9494949494949495, '0.1': 0.9494949494949495, '0.5': 0.9494949494949495, '1.0': 0.9494949494949495, '5.0': 0.9494949494949495, '10.0': 0.9494949494949495}
+    PCA: {3: 0.47474747474747475, 5: 0.7878787878787878, 10: 0.9090909090909091, 25: 0.9191919191919192, 50: 0.9494949494949495, 100: 0.9595959595959596, 200: 0.9595959595959596}
+    Pooling: {'last4_lasttoken': 0.9595959595959596, 'lastlayer_lasttoken': 0.9393939393939394, 'last4_meantoken': 0.9191919191919192, 'mid4_lasttoken': 0.9393939393939394, 'alllayers_lasttoken': 0.9595959595959596}
+    Permutation: mean=34.2%, p=0.0000
+
+================================================================================
+MODEL: Qwen2.5-3B (Qwen/Qwen2.5-3B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-3B-Instruct for train...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.24s/it]Fetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.12s/it]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   9%|▉         | 41/434 [00:00<00:00, 399.82it/s]Loading weights:  28%|██▊       | 123/434 [00:00<00:00, 633.72it/s]Loading weights:  45%|████▌     | 197/434 [00:00<00:00, 677.42it/s]Loading weights:  64%|██████▍   | 279/434 [00:00<00:00, 724.39it/s]Loading weights:  82%|████████▏ | 357/434 [00:00<00:00, 743.95it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 715.54it/s]
+    train [50/204] (8s)
+    train [100/204] (10s)
+    train [150/204] (12s)
+    train [200/204] (14s)
+    Done in 15s. Dim=2048, Params=3.09B
+
+  Loading Qwen/Qwen2.5-3B-Instruct for test...
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   9%|▉         | 41/434 [00:00<00:00, 395.25it/s]Loading weights:  29%|██▊       | 124/434 [00:00<00:00, 643.13it/s]Loading weights:  48%|████▊     | 207/434 [00:00<00:00, 722.53it/s]Loading weights:  65%|██████▌   | 284/434 [00:00<00:00, 740.78it/s]Loading weights:  84%|████████▍ | 364/434 [00:00<00:00, 751.15it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 736.15it/s]
+    test [50/99] (3s)
+    Done in 5s. Dim=2048, Params=3.09B
+  Qwen2.5-3B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 95.1%
+    Outer 5-fold CV: 95.1% +/- 2.2%
+    Locked test: Exact=94.9%, EU=+7.2, Hard=91.2%
+    All C results: {'0.001': 0.9393939393939394, '0.005': 0.9393939393939394, '0.01': 0.9494949494949495, '0.05': 0.9494949494949495, '0.1': 0.9494949494949495, '0.5': 0.9595959595959596, '1.0': 0.9595959595959596, '5.0': 0.9595959595959596, '10.0': 0.9595959595959596}
+    PCA: {3: 0.797979797979798, 5: 0.8383838383838383, 10: 0.9292929292929293, 25: 0.9292929292929293, 50: 0.9393939393939394, 100: 0.9393939393939394, 200: 0.9494949494949495}
+    Pooling: {'last4_lasttoken': 0.9494949494949495, 'lastlayer_lasttoken': 0.9393939393939394, 'last4_meantoken': 0.9292929292929293, 'mid4_lasttoken': 0.898989898989899, 'alllayers_lasttoken': 0.9595959595959596}
+    Permutation: mean=32.8%, p=0.0000
+
+================================================================================
+MODEL: Qwen2.5-7B (Qwen/Qwen2.5-7B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-7B-Instruct for train...
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:09<00:28,  9.65s/it]Fetching 4 files: 100%|██████████| 4/4 [00:09<00:00,  2.41s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   1%|          | 2/339 [00:00<00:30, 10.95it/s]Loading weights:   8%|▊         | 27/339 [00:00<00:02, 112.10it/s]Loading weights:  18%|█▊        | 60/339 [00:00<00:01, 193.59it/s]Loading weights:  26%|██▋       | 89/339 [00:00<00:01, 220.15it/s]Loading weights:  35%|███▌      | 120/339 [00:00<00:00, 249.07it/s]Loading weights:  44%|████▎     | 148/339 [00:00<00:00, 252.98it/s]Loading weights:  53%|█████▎    | 180/339 [00:00<00:00, 272.39it/s]Loading weights:  62%|██████▏   | 209/339 [00:00<00:00, 269.97it/s]Loading weights:  71%|███████   | 239/339 [00:01<00:00, 276.90it/s]Loading weights:  79%|███████▉  | 268/339 [00:01<00:00, 272.85it/s]Loading weights:  88%|████████▊ | 300/339 [00:01<00:00, 285.01it/s]Loading weights:  97%|█████████▋| 329/339 [00:01<00:00, 279.86it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 249.19it/s]
+    train [50/204] (14s)
+    train [100/204] (16s)
+    train [150/204] (17s)
+    train [200/204] (19s)
+    Done in 19s. Dim=3584, Params=7.62B
+
+  Loading Qwen/Qwen2.5-7B-Instruct for test...
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   1%|▏         | 5/339 [00:00<00:07, 45.16it/s]Loading weights:  11%|█         | 36/339 [00:00<00:01, 191.91it/s]Loading weights:  19%|█▉        | 64/339 [00:00<00:01, 222.23it/s]Loading weights:  28%|██▊       | 96/339 [00:00<00:00, 257.44it/s]Loading weights:  37%|███▋      | 125/339 [00:00<00:00, 261.90it/s]Loading weights:  46%|████▌     | 156/339 [00:00<00:00, 277.22it/s]Loading weights:  55%|█████▍    | 185/339 [00:00<00:00, 275.41it/s]Loading weights:  64%|██████▎   | 216/339 [00:00<00:00, 285.76it/s]Loading weights:  72%|███████▏  | 245/339 [00:00<00:00, 279.14it/s]Loading weights:  81%|████████  | 275/339 [00:01<00:00, 283.66it/s]Loading weights:  90%|████████▉ | 304/339 [00:01<00:00, 278.49it/s]Loading weights:  99%|█████████▉| 336/339 [00:01<00:00, 289.63it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 268.98it/s]
+    test [50/99] (3s)
+    Done in 5s. Dim=3584, Params=7.62B
+  Qwen2.5-7B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 96.1%
+    Outer 5-fold CV: 96.1% +/- 2.5%
+    Locked test: Exact=100.0%, EU=+9.3, Hard=100.0%
+    All C results: {'0.001': 0.98989898989899, '0.005': 1.0, '0.01': 1.0, '0.05': 0.98989898989899, '0.1': 0.9797979797979798, '0.5': 0.9797979797979798, '1.0': 0.9797979797979798, '5.0': 0.9797979797979798, '10.0': 0.9797979797979798}
+    PCA: {3: 0.8585858585858586, 5: 0.9696969696969697, 10: 0.9797979797979798, 25: 0.9797979797979798, 50: 0.98989898989899, 100: 0.98989898989899, 200: 1.0}
+    Pooling: {'last4_lasttoken': 1.0, 'lastlayer_lasttoken': 1.0, 'last4_meantoken': 0.9393939393939394, 'mid4_lasttoken': 0.9393939393939394, 'alllayers_lasttoken': 1.0}
+    Permutation: mean=33.5%, p=0.0000
+
+================================================================================
+MODEL: Qwen2.5-14B (Qwen/Qwen2.5-14B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-14B-Instruct for train...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:15<01:50, 15.85s/it]Fetching 8 files: 100%|██████████| 8/8 [00:15<00:00,  1.98s/it]
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<01:08,  8.45it/s]Loading weights:   0%|          | 2/579 [00:00<01:12,  7.90it/s]Loading weights:   4%|▍         | 24/579 [00:00<00:06, 91.81it/s]Loading weights:   9%|▊         | 50/579 [00:00<00:03, 152.32it/s]Loading weights:  13%|█▎        | 75/579 [00:00<00:02, 185.38it/s]Loading weights:  17%|█▋        | 98/579 [00:00<00:02, 199.86it/s]Loading weights:  21%|██▏       | 124/579 [00:00<00:02, 210.86it/s]Loading weights:  26%|██▌       | 149/579 [00:00<00:02, 214.64it/s]Loading weights:  30%|██▉       | 173/579 [00:00<00:01, 220.94it/s]Loading weights:  34%|███▍      | 198/579 [00:01<00:01, 221.46it/s]Loading weights:  39%|███▉      | 226/579 [00:01<00:01, 235.21it/s]Loading weights:  44%|████▎     | 252/579 [00:01<00:01, 240.67it/s]Loading weights:  48%|████▊     | 278/579 [00:01<00:01, 246.12it/s]Loading weights:  53%|█████▎    | 304/579 [00:01<00:01, 242.82it/s]Loading weights:  57%|█████▋    | 329/579 [00:01<00:01, 237.17it/s]Loading weights:  61%|██████    | 354/579 [00:01<00:00, 234.96it/s]Loading weights:  66%|██████▌   | 382/579 [00:01<00:00, 245.41it/s]Loading weights:  70%|███████   | 407/579 [00:01<00:00, 244.20it/s]Loading weights:  75%|███████▍  | 434/579 [00:02<00:00, 251.42it/s]Loading weights:  79%|███████▉  | 460/579 [00:02<00:00, 244.17it/s]Loading weights:  84%|████████▍ | 485/579 [00:02<00:00, 238.84it/s]Loading weights:  88%|████████▊ | 510/579 [00:02<00:00, 234.74it/s]Loading weights:  93%|█████████▎| 538/579 [00:02<00:00, 244.71it/s]Loading weights:  97%|█████████▋| 563/579 [00:02<00:00, 243.80it/s]Loading weights: 100%|██████████| 579/579 [00:02<00:00, 220.14it/s]
+    train [50/204] (23s)
+    train [100/204] (25s)
+    train [150/204] (28s)
+    train [200/204] (31s)
+    Done in 31s. Dim=5120, Params=14.77B
+
+  Loading Qwen/Qwen2.5-14B-Instruct for test...
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<00:57,  9.98it/s]Loading weights:   0%|          | 2/579 [00:00<01:08,  8.47it/s]Loading weights:   5%|▍         | 28/579 [00:00<00:05, 108.73it/s]Loading weights:   9%|▉         | 53/579 [00:00<00:03, 147.60it/s]Loading weights:  14%|█▍        | 81/579 [00:00<00:02, 190.09it/s]Loading weights:  18%|█▊        | 106/579 [00:00<00:02, 206.05it/s]Loading weights:  23%|██▎       | 131/579 [00:00<00:02, 216.25it/s]Loading weights:  28%|██▊       | 160/579 [00:00<00:01, 230.26it/s]Loading weights:  32%|███▏      | 185/579 [00:00<00:01, 229.70it/s]Loading weights:  36%|███▋      | 210/579 [00:01<00:01, 228.15it/s]Loading weights:  41%|████      | 237/579 [00:01<00:01, 239.93it/s]Loading weights:  45%|████▌     | 262/579 [00:01<00:01, 241.79it/s]Loading weights:  50%|████▉     | 288/579 [00:01<00:01, 245.02it/s]Loading weights:  54%|█████▍    | 313/579 [00:01<00:01, 246.26it/s]Loading weights:  59%|█████▊    | 340/579 [00:01<00:00, 245.12it/s]Loading weights:  63%|██████▎   | 365/579 [00:01<00:00, 239.69it/s]Loading weights:  67%|██████▋   | 390/579 [00:01<00:00, 235.40it/s]Loading weights:  72%|███████▏  | 415/579 [00:01<00:00, 239.46it/s]Loading weights:  76%|███████▋  | 442/579 [00:02<00:00, 245.51it/s]Loading weights:  81%|████████  | 467/579 [00:02<00:00, 245.52it/s]Loading weights:  85%|████████▍ | 492/579 [00:02<00:00, 243.79it/s]Loading weights:  89%|████████▉ | 518/579 [00:02<00:00, 248.25it/s]Loading weights:  94%|█████████▍| 544/579 [00:02<00:00, 243.24it/s]Loading weights:  98%|█████████▊| 569/579 [00:02<00:00, 237.21it/s]Loading weights: 100%|██████████| 579/579 [00:02<00:00, 222.53it/s]
+    test [50/99] (6s)
+    Done in 8s. Dim=5120, Params=14.77B
+  Qwen2.5-14B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 96.1%
+    Outer 5-fold CV: 96.1% +/- 1.2%
+    Locked test: Exact=99.0%, EU=+9.1, Hard=97.1%
+    All C results: {'0.001': 0.9797979797979798, '0.005': 0.98989898989899, '0.01': 0.98989898989899, '0.05': 0.98989898989899, '0.1': 0.9797979797979798, '0.5': 0.9797979797979798, '1.0': 0.9797979797979798, '5.0': 0.9696969696969697, '10.0': 0.9696969696969697}
+    PCA: {3: 0.8585858585858586, 5: 0.9191919191919192, 10: 0.9494949494949495, 25: 0.9595959595959596, 50: 0.9595959595959596, 100: 0.98989898989899, 200: 0.98989898989899}
+    Pooling: {'last4_lasttoken': 0.98989898989899, 'lastlayer_lasttoken': 0.9797979797979798, 'last4_meantoken': 0.9494949494949495, 'mid4_lasttoken': 0.98989898989899, 'alllayers_lasttoken': 1.0}
+    Permutation: mean=33.3%, p=0.0000
+
+================================================================================
+MODEL: Qwen2.5-32B (Qwen/Qwen2.5-32B-Instruct)
+================================================================================
+
+  Loading Qwen/Qwen2.5-32B-Instruct for train...
+Fetching 17 files:   0%|          | 0/17 [00:00<?, ?it/s]Fetching 17 files:   6%|▌         | 1/17 [00:19<05:07, 19.24s/it]Fetching 17 files:  12%|█▏        | 2/17 [00:20<02:07,  8.52s/it]Fetching 17 files:  53%|█████▎    | 9/17 [00:21<00:10,  1.34s/it]Fetching 17 files:  59%|█████▉    | 10/17 [00:22<00:09,  1.38s/it]Fetching 17 files:  65%|██████▍   | 11/17 [00:24<00:08,  1.49s/it]Fetching 17 files:  71%|███████   | 12/17 [00:29<00:10,  2.15s/it]Fetching 17 files:  76%|███████▋  | 13/17 [00:37<00:13,  3.40s/it]Fetching 17 files: 100%|██████████| 17/17 [00:37<00:00,  2.19s/it]
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   0%|          | 2/771 [00:00<01:25,  9.03it/s]Loading weights:   2%|▏         | 16/771 [00:00<00:12, 58.64it/s]Loading weights:   4%|▍         | 29/771 [00:00<00:09, 80.81it/s]Loading weights:   5%|▌         | 42/771 [00:00<00:07, 93.53it/s]Loading weights:   8%|▊         | 64/771 [00:00<00:05, 124.30it/s]Loading weights:  10%|█         | 78/771 [00:00<00:05, 116.48it/s]Loading weights:  13%|█▎        | 100/771 [00:00<00:04, 136.73it/s]Loading weights:  15%|█▍        | 115/771 [00:01<00:05, 128.43it/s]Loading weights:  18%|█▊        | 136/771 [00:01<00:04, 133.24it/s]Loading weights:  19%|█▉        | 150/771 [00:01<00:04, 131.74it/s]Loading weights:  22%|██▏       | 172/771 [00:01<00:04, 146.42it/s]Loading weights:  24%|██▍       | 187/771 [00:01<00:04, 134.86it/s]Loading weights:  27%|██▋       | 208/771 [00:01<00:04, 129.81it/s]Loading weights:  30%|███       | 232/771 [00:01<00:03, 140.60it/s]Loading weights:  32%|███▏      | 247/771 [00:02<00:03, 139.64it/s]Loading weights:  35%|███▍      | 268/771 [00:02<00:03, 148.76it/s]Loading weights:  37%|███▋      | 283/771 [00:02<00:03, 137.52it/s]Loading weights:  39%|███▉      | 303/771 [00:02<00:03, 145.01it/s]Loading weights:  41%|████      | 318/771 [00:02<00:03, 134.21it/s]Loading weights:  44%|████▍     | 340/771 [00:02<00:02, 147.33it/s]Loading weights:  46%|████▌     | 355/771 [00:02<00:03, 135.66it/s]Loading weights:  49%|████▉     | 376/771 [00:02<00:02, 146.54it/s]Loading weights:  51%|█████     | 391/771 [00:03<00:02, 136.31it/s]Loading weights:  53%|█████▎    | 412/771 [00:03<00:02, 147.15it/s]Loading weights:  55%|█████▌    | 427/771 [00:03<00:02, 136.36it/s]Loading weights:  58%|█████▊    | 447/771 [00:03<00:02, 144.82it/s]Loading weights:  60%|█████▉    | 462/771 [00:03<00:02, 134.70it/s]Loading weights:  63%|██████▎   | 484/771 [00:03<00:01, 148.35it/s]Loading weights:  65%|██████▍   | 499/771 [00:03<00:01, 136.76it/s]Loading weights:  67%|██████▋   | 520/771 [00:03<00:01, 147.44it/s]Loading weights:  69%|██████▉   | 535/771 [00:04<00:01, 136.40it/s]Loading weights:  72%|███████▏  | 556/771 [00:04<00:01, 146.93it/s]Loading weights:  74%|███████▍  | 571/771 [00:04<00:01, 136.38it/s]Loading weights:  77%|███████▋  | 592/771 [00:04<00:01, 147.05it/s]Loading weights:  79%|███████▊  | 607/771 [00:04<00:01, 135.71it/s]Loading weights:  81%|████████▏ | 628/771 [00:04<00:00, 147.23it/s]Loading weights:  83%|████████▎ | 643/771 [00:04<00:00, 136.17it/s]Loading weights:  86%|████████▌ | 664/771 [00:04<00:00, 146.79it/s]Loading weights:  88%|████████▊ | 679/771 [00:05<00:00, 135.97it/s]Loading weights:  91%|█████████ | 700/771 [00:05<00:00, 137.93it/s]Loading weights:  93%|█████████▎| 714/771 [00:05<00:00, 134.62it/s]Loading weights:  95%|█████████▌| 736/771 [00:05<00:00, 148.21it/s]Loading weights:  97%|█████████▋| 751/771 [00:05<00:00, 136.45it/s]Loading weights: 100%|██████████| 771/771 [00:05<00:00, 135.70it/s]
+    train [50/204] (48s)
+    train [100/204] (51s)
+    train [150/204] (55s)
+    train [200/204] (58s)
+    Done in 59s. Dim=5120, Params=32.76B
+
+  Loading Qwen/Qwen2.5-32B-Instruct for test...
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   0%|          | 2/771 [00:00<00:44, 17.39it/s]Loading weights:   2%|▏         | 17/771 [00:00<00:09, 76.87it/s]Loading weights:   5%|▌         | 40/771 [00:00<00:05, 126.97it/s]Loading weights:   7%|▋         | 53/771 [00:00<00:05, 123.87it/s]Loading weights:   9%|▊         | 66/771 [00:00<00:05, 120.96it/s]Loading weights:  11%|█▏        | 88/771 [00:00<00:05, 131.91it/s]Loading weights:  13%|█▎        | 102/771 [00:00<00:05, 130.02it/s]Loading weights:  16%|█▌        | 124/771 [00:00<00:04, 145.07it/s]Loading weights:  18%|█▊        | 139/771 [00:01<00:04, 133.30it/s]Loading weights:  21%|██        | 160/771 [00:01<00:04, 144.96it/s]Loading weights:  23%|██▎       | 175/771 [00:01<00:04, 133.69it/s]Loading weights:  25%|██▌       | 196/771 [00:01<00:03, 144.95it/s]Loading weights:  27%|██▋       | 211/771 [00:01<00:04, 133.79it/s]Loading weights:  30%|███       | 232/771 [00:01<00:03, 144.37it/s]Loading weights:  32%|███▏      | 247/771 [00:01<00:03, 134.37it/s]Loading weights:  35%|███▍      | 268/771 [00:02<00:03, 145.33it/s]Loading weights:  37%|███▋      | 283/771 [00:02<00:03, 135.19it/s]Loading weights:  39%|███▉      | 304/771 [00:02<00:03, 145.95it/s]Loading weights:  41%|████▏     | 319/771 [00:02<00:03, 134.85it/s]Loading weights:  44%|████▍     | 340/771 [00:02<00:02, 145.78it/s]Loading weights:  46%|████▌     | 355/771 [00:02<00:03, 134.59it/s]Loading weights:  49%|████▉     | 376/771 [00:02<00:02, 145.55it/s]Loading weights:  51%|█████     | 391/771 [00:02<00:02, 135.17it/s]Loading weights:  53%|█████▎    | 412/771 [00:03<00:02, 146.03it/s]Loading weights:  55%|█████▌    | 427/771 [00:03<00:02, 135.07it/s]Loading weights:  58%|█████▊    | 448/771 [00:03<00:02, 146.08it/s]Loading weights:  60%|██████    | 463/771 [00:03<00:02, 134.94it/s]Loading weights:  63%|██████▎   | 484/771 [00:03<00:01, 145.85it/s]Loading weights:  65%|██████▍   | 499/771 [00:03<00:02, 134.44it/s]Loading weights:  67%|██████▋   | 520/771 [00:03<00:01, 137.18it/s]Loading weights:  69%|██████▉   | 534/771 [00:03<00:01, 134.78it/s]Loading weights:  72%|███████▏  | 556/771 [00:04<00:01, 148.14it/s]Loading weights:  74%|███████▍  | 571/771 [00:04<00:01, 136.82it/s]Loading weights:  77%|███████▋  | 592/771 [00:04<00:01, 147.22it/s]Loading weights:  79%|███████▊  | 607/771 [00:04<00:01, 135.62it/s]Loading weights:  81%|████████▏ | 628/771 [00:04<00:01, 138.78it/s]Loading weights:  83%|████████▎ | 642/771 [00:04<00:00, 135.11it/s]Loading weights:  86%|████████▌ | 664/771 [00:04<00:00, 147.97it/s]Loading weights:  88%|████████▊ | 679/771 [00:04<00:00, 136.09it/s]Loading weights:  91%|█████████ | 700/771 [00:05<00:00, 145.53it/s]Loading weights:  93%|█████████▎| 715/771 [00:05<00:00, 134.01it/s]Loading weights:  95%|█████████▌| 736/771 [00:05<00:00, 136.74it/s]Loading weights:  97%|█████████▋| 750/771 [00:05<00:00, 133.51it/s]Loading weights: 100%|██████████| 771/771 [00:05<00:00, 138.01it/s]
+    test [50/99] (10s)
+    Done in 13s. Dim=5120, Params=32.76B
+  Qwen2.5-32B Probe (nested CV):
+    Best C (inner CV): 0.005, Inner CV: 94.6%
+    Outer 5-fold CV: 94.6% +/- 3.3%
+    Locked test: Exact=93.9%, EU=+7.5, Hard=82.4%
+    All C results: {'0.001': 0.9494949494949495, '0.005': 0.9393939393939394, '0.01': 0.9494949494949495, '0.05': 0.9595959595959596, '0.1': 0.9595959595959596, '0.5': 0.9595959595959596, '1.0': 0.9595959595959596, '5.0': 0.9595959595959596, '10.0': 0.9595959595959596}
+    PCA: {3: 0.7373737373737373, 5: 0.9090909090909091, 10: 0.9292929292929293, 25: 0.9595959595959596, 50: 0.9595959595959596, 100: 0.9494949494949495, 200: 0.9393939393939394}
+    Pooling: {'last4_lasttoken': 0.9393939393939394, 'lastlayer_lasttoken': 0.9494949494949495, 'last4_meantoken': 0.9292929292929293, 'mid4_lasttoken': 0.98989898989899, 'alllayers_lasttoken': 0.9595959595959596}
+    Permutation: mean=33.8%, p=0.0000
+
+================================================================================
+MODEL: Mistral-7B (mistralai/Mistral-7B-Instruct-v0.3)
+================================================================================
+
+  Loading mistralai/Mistral-7B-Instruct-v0.3 for train...
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:08<00:17,  8.65s/it]Fetching 3 files: 100%|██████████| 3/3 [00:08<00:00,  2.88s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   5%|▌         | 15/291 [00:00<00:01, 145.64it/s]Loading weights:  14%|█▍        | 41/291 [00:00<00:01, 201.44it/s]Loading weights:  23%|██▎       | 67/291 [00:00<00:01, 222.34it/s]Loading weights:  31%|███       | 90/291 [00:00<00:00, 219.81it/s]Loading weights:  39%|███▉      | 113/291 [00:00<00:00, 217.32it/s]Loading weights:  48%|████▊     | 139/291 [00:00<00:00, 224.54it/s]Loading weights:  56%|█████▌    | 162/291 [00:00<00:00, 221.93it/s]Loading weights:  64%|██████▎   | 185/291 [00:00<00:00, 223.35it/s]Loading weights:  72%|███████▏  | 209/291 [00:00<00:00, 227.97it/s]Loading weights:  80%|███████▉  | 232/291 [00:01<00:00, 218.59it/s]Loading weights:  88%|████████▊ | 257/291 [00:01<00:00, 221.31it/s]Loading weights:  97%|█████████▋| 283/291 [00:01<00:00, 225.34it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 221.30it/s]
+    train [50/204] (13s)
+    train [100/204] (15s)
+    train [150/204] (17s)
+    train [200/204] (19s)
+    Done in 19s. Dim=4096, Params=7.25B
+
+  Loading mistralai/Mistral-7B-Instruct-v0.3 for test...
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:02, 128.45it/s]Loading weights:  14%|█▎        | 40/291 [00:00<00:01, 193.35it/s]Loading weights:  22%|██▏       | 63/291 [00:00<00:01, 208.32it/s]Loading weights:  30%|██▉       | 86/291 [00:00<00:00, 212.33it/s]Loading weights:  37%|███▋      | 109/291 [00:00<00:00, 218.20it/s]Loading weights:  45%|████▌     | 131/291 [00:00<00:00, 216.14it/s]Loading weights:  54%|█████▍    | 157/291 [00:00<00:00, 223.45it/s]Loading weights:  62%|██████▏   | 180/291 [00:00<00:00, 222.28it/s]Loading weights:  70%|██████▉   | 203/291 [00:00<00:00, 220.82it/s]Loading weights:  78%|███████▊  | 226/291 [00:01<00:00, 223.04it/s]Loading weights:  86%|████████▌ | 249/291 [00:01<00:00, 217.33it/s]Loading weights:  95%|█████████▍| 275/291 [00:01<00:00, 223.55it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 218.95it/s]
+    test [50/99] (4s)
+    Done in 6s. Dim=4096, Params=7.25B
+  Mistral-7B Probe (nested CV):
+    Best C (inner CV): 0.5, Inner CV: 97.5%
+    Outer 5-fold CV: 97.5% +/- 1.5%
+    Locked test: Exact=96.0%, EU=+7.9, Hard=88.2%
+    All C results: {'0.001': 0.9494949494949495, '0.005': 0.9595959595959596, '0.01': 0.9595959595959596, '0.05': 0.9595959595959596, '0.1': 0.9595959595959596, '0.5': 0.9595959595959596, '1.0': 0.9494949494949495, '5.0': 0.9595959595959596, '10.0': 0.9595959595959596}
+    PCA: {3: 0.898989898989899, 5: 0.9292929292929293, 10: 0.9292929292929293, 25: 0.9494949494949495, 50: 0.9494949494949495, 100: 0.9595959595959596, 200: 0.9595959595959596}
+    Pooling: {'last4_lasttoken': 0.9595959595959596, 'lastlayer_lasttoken': 0.9595959595959596, 'last4_meantoken': 0.9494949494949495, 'mid4_lasttoken': 0.9696969696969697, 'alllayers_lasttoken': 0.9595959595959596}
+    Permutation: mean=32.3%, p=0.0000
+
+================================================================================
+MODEL: Gemma-2-2B (google/gemma-2-2b-it)
+================================================================================
+
+  Loading google/gemma-2-2b-it for train...
+  ERROR: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-2b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-6636d7d14341193a31d01e23;43c66001-ba8f-4124-bab7-1ded5ed8648f)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.
+Access to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1782, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1669, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1591, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 692, in _httpx_follow_relative_redirects_with_backoff
+    hf_raise_for_status(response)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 787, in hf_raise_for_status
+    raise _format(GatedRepoError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-69e7c5a9-391590f52e96457f581c30bb;6e84c640-f87a-4670-af82-7b4a0bd7e403)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.
+Access to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/configuration_auto.py", line 1483, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 488, in cached_files
+    raise OSError(
+OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-2b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-391590f52e96457f581c30bb;6e84c640-f87a-4670-af82-7b4a0bd7e403)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.
+Access to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1782, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1669, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1591, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 692, in _httpx_follow_relative_redirects_with_backoff
+    hf_raise_for_status(response)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 787, in hf_raise_for_status
+    raise _format(GatedRepoError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-69e7c5a9-6636d7d14341193a31d01e23;43c66001-ba8f-4124-bab7-1ded5ed8648f)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.
+Access to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 287, in <module>
+    train_hidden, hidden_dim, n_params = extract_hidden_states(
+  File "/home/ubuntu/mega_experiments.py", line 212, in extract_hidden_states
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 629, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 488, in cached_files
+    raise OSError(
+OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-2b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-6636d7d14341193a31d01e23;43c66001-ba8f-4124-bab7-1ded5ed8648f)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.
+Access to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.
+
+================================================================================
+MODEL: Gemma-2-9B (google/gemma-2-9b-it)
+================================================================================
+
+  Loading google/gemma-2-9b-it for train...
+  ERROR: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-9b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-205ed79257e348325d55f474;a0ce305b-0970-4adf-a338-7c75b1cad4fc)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.
+Access to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1782, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1669, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1591, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 692, in _httpx_follow_relative_redirects_with_backoff
+    hf_raise_for_status(response)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 787, in hf_raise_for_status
+    raise _format(GatedRepoError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-69e7c5a9-3e491c33102c10b07360d5d0;f4ebb766-ed66-4394-b8c0-33d65baddc75)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.
+Access to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/configuration_auto.py", line 1483, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 488, in cached_files
+    raise OSError(
+OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-9b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-3e491c33102c10b07360d5d0;f4ebb766-ed66-4394-b8c0-33d65baddc75)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.
+Access to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1782, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1669, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1591, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 692, in _httpx_follow_relative_redirects_with_backoff
+    hf_raise_for_status(response)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 787, in hf_raise_for_status
+    raise _format(GatedRepoError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-69e7c5a9-205ed79257e348325d55f474;a0ce305b-0970-4adf-a338-7c75b1cad4fc)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.
+Access to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 287, in <module>
+    train_hidden, hidden_dim, n_params = extract_hidden_states(
+  File "/home/ubuntu/mega_experiments.py", line 212, in extract_hidden_states
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 629, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/hub.py", line 488, in cached_files
+    raise OSError(
+OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/gemma-2-9b-it.
+403 Client Error. (Request ID: Root=1-69e7c5a9-205ed79257e348325d55f474;a0ce305b-0970-4adf-a338-7c75b1cad4fc)
+
+Cannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.
+Access to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.
+
+================================================================================
+MODEL: Phi-3.5-mini (microsoft/Phi-3.5-mini-instruct)
+================================================================================
+
+  Loading microsoft/Phi-3.5-mini-instruct for train...
+This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+A new version of the following files was downloaded from https://huggingface.co/microsoft/Phi-3.5-mini-instruct:
+- modeling_phi3.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+`flash-attention` package not found, consider installing for better performance: /usr/lib/python3/dist-packages/flash_attn_2_cuda.cpython-310-aarch64-linux-gnu.so: undefined symbol: _ZN3c104cuda29c10_cuda_check_implementationEiPKcS2_ib.
+Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:06<00:06,  6.85s/it]Fetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.43s/it]
+Loading weights:   0%|          | 0/195 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 23/195 [00:00<00:00, 214.62it/s]Loading weights:  27%|██▋       | 53/195 [00:00<00:00, 258.46it/s]Loading weights:  43%|████▎     | 83/195 [00:00<00:00, 272.69it/s]Loading weights:  58%|█████▊    | 113/195 [00:00<00:00, 281.69it/s]Loading weights:  73%|███████▎  | 143/195 [00:00<00:00, 283.99it/s]Loading weights:  89%|████████▊ | 173/195 [00:00<00:00, 287.72it/s]Loading weights: 100%|██████████| 195/195 [00:00<00:00, 282.70it/s]
+`use_return_dict` is deprecated! Use `return_dict` instead!
+  ERROR: type object 'DynamicCache' has no attribute 'from_legacy_cache'
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 287, in <module>
+    train_hidden, hidden_dim, n_params = extract_hidden_states(
+  File "/home/ubuntu/mega_experiments.py", line 230, in extract_hidden_states
+    outputs = model(**inputs, output_hidden_states=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/.cache/huggingface/modules/transformers_modules/microsoft/Phi_hyphen_3_dot_5_hyphen_mini_hyphen_instruct/2fe192450127e6a83f7441aef6e3ca586c338b77/modeling_phi3.py", line 1243, in forward
+    outputs = self.model(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/.cache/huggingface/modules/transformers_modules/microsoft/Phi_hyphen_3_dot_5_hyphen_mini_hyphen_instruct/2fe192450127e6a83f7441aef6e3ca586c338b77/modeling_phi3.py", line 1062, in forward
+    past_key_values = DynamicCache.from_legacy_cache(past_key_values)
+AttributeError: type object 'DynamicCache' has no attribute 'from_legacy_cache'
+
+================================================================================
+MODEL: SmolLM2-0.36B (HuggingFaceTB/SmolLM2-360M-Instruct)
+================================================================================
+
+  Loading HuggingFaceTB/SmolLM2-360M-Instruct for train...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2922.32it/s]
+    train [50/204] (5s)
+    train [100/204] (7s)
+    train [150/204] (9s)
+    train [200/204] (11s)
+    Done in 11s. Dim=960, Params=0.36B
+
+  Loading HuggingFaceTB/SmolLM2-360M-Instruct for test...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 283/290 [00:00<00:00, 2824.07it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2846.90it/s]
+    test [50/99] (2s)
+    Done in 4s. Dim=960, Params=0.36B
+  SmolLM2-0.36B Probe (nested CV):
+    Best C (inner CV): 0.1, Inner CV: 94.1%
+    Outer 5-fold CV: 94.1% +/- 2.0%
+    Locked test: Exact=94.9%, EU=+7.8, Hard=88.2%
+    All C results: {'0.001': 0.9090909090909091, '0.005': 0.9494949494949495, '0.01': 0.9494949494949495, '0.05': 0.9494949494949495, '0.1': 0.9494949494949495, '0.5': 0.9494949494949495, '1.0': 0.9393939393939394, '5.0': 0.9393939393939394, '10.0': 0.9393939393939394}
+    PCA: {3: 0.6363636363636364, 5: 0.6868686868686869, 10: 0.8383838383838383, 25: 0.9494949494949495, 50: 0.9393939393939394, 100: 0.9494949494949495, 200: 0.9494949494949495}
+    Pooling: {'last4_lasttoken': 0.9494949494949495, 'lastlayer_lasttoken': 0.9292929292929293, 'last4_meantoken': 0.8888888888888888, 'mid4_lasttoken': 0.9191919191919192, 'alllayers_lasttoken': 0.9595959595959596}
+    Permutation: mean=32.0%, p=0.0000
+
+================================================================================
+MODEL: SmolLM2-1.7B (HuggingFaceTB/SmolLM2-1.7B-Instruct)
+================================================================================
+
+  Loading HuggingFaceTB/SmolLM2-1.7B-Instruct for train...
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 57/218 [00:00<00:00, 554.14it/s]Loading weights:  56%|█████▌    | 122/218 [00:00<00:00, 607.57it/s]Loading weights:  89%|████████▉ | 194/218 [00:00<00:00, 651.78it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 650.06it/s]
+    train [50/204] (13s)
+    train [100/204] (14s)
+    train [150/204] (15s)
+    train [200/204] (17s)
+    Done in 17s. Dim=2048, Params=1.71B
+
+  Loading HuggingFaceTB/SmolLM2-1.7B-Instruct for test...
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 59/218 [00:00<00:00, 578.24it/s]Loading weights:  60%|██████    | 131/218 [00:00<00:00, 651.21it/s]Loading weights:  93%|█████████▎| 203/218 [00:00<00:00, 675.93it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 674.58it/s]
+    test [50/99] (2s)
+    Done in 3s. Dim=2048, Params=1.71B
+  SmolLM2-1.7B Probe (nested CV):
+    Best C (inner CV): 0.005, Inner CV: 90.7%
+    Outer 5-fold CV: 90.7% +/- 2.8%
+    Locked test: Exact=93.9%, EU=+6.6, Hard=94.1%
+    All C results: {'0.001': 0.8787878787878788, '0.005': 0.9393939393939394, '0.01': 0.9595959595959596, '0.05': 0.9595959595959596, '0.1': 0.9595959595959596, '0.5': 0.9696969696969697, '1.0': 0.9696969696969697, '5.0': 0.9696969696969697, '10.0': 0.9696969696969697}
+    PCA: {3: 0.696969696969697, 5: 0.7373737373737373, 10: 0.8282828282828283, 25: 0.8686868686868687, 50: 0.9191919191919192, 100: 0.9393939393939394, 200: 0.9393939393939394}
+    Pooling: {'last4_lasttoken': 0.9393939393939394, 'lastlayer_lasttoken': 0.9494949494949495, 'last4_meantoken': 0.9292929292929293, 'mid4_lasttoken': 0.9494949494949495, 'alllayers_lasttoken': 0.9393939393939394}
+    Permutation: mean=36.0%, p=0.0000
+
+================================================================================
+MODEL: OLMo-2-1B (allenai/OLMo-2-0425-1B-Instruct)
+================================================================================
+
+  Loading allenai/OLMo-2-0425-1B-Instruct for train...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 57/179 [00:00<00:00, 569.53it/s]Loading weights:  76%|███████▌  | 136/179 [00:00<00:00, 697.03it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 718.74it/s]
+    train [50/204] (11s)
+    train [100/204] (13s)
+    train [150/204] (14s)
+    train [200/204] (15s)
+    Done in 15s. Dim=2048, Params=1.48B
+
+  Loading allenai/OLMo-2-0425-1B-Instruct for test...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 25/179 [00:00<00:00, 249.39it/s]Loading weights:  60%|██████    | 108/179 [00:00<00:00, 588.52it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 629.20it/s]
+    test [50/99] (2s)
+    Done in 3s. Dim=2048, Params=1.48B
+  OLMo-2-1B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 93.6%
+    Outer 5-fold CV: 93.6% +/- 3.3%
+    Locked test: Exact=92.9%, EU=+6.9, Hard=88.2%
+    All C results: {'0.001': 0.9090909090909091, '0.005': 0.9393939393939394, '0.01': 0.9292929292929293, '0.05': 0.9393939393939394, '0.1': 0.9393939393939394, '0.5': 0.9393939393939394, '1.0': 0.9393939393939394, '5.0': 0.9393939393939394, '10.0': 0.9393939393939394}
+    PCA: {3: 0.6262626262626263, 5: 0.8383838383838383, 10: 0.9090909090909091, 25: 0.9393939393939394, 50: 0.9393939393939394, 100: 0.9292929292929293, 200: 0.9292929292929293}
+    Pooling: {'last4_lasttoken': 0.9292929292929293, 'lastlayer_lasttoken': 0.9393939393939394, 'last4_meantoken': 0.9191919191919192, 'mid4_lasttoken': 0.898989898989899, 'alllayers_lasttoken': 0.9292929292929293}
+    Permutation: mean=33.7%, p=0.0000
+
+================================================================================
+MODEL: Qwen3-0.6B (Qwen/Qwen3-0.6B)
+================================================================================
+
+  Loading Qwen/Qwen3-0.6B for train...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 139/311 [00:00<00:00, 1387.93it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1902.66it/s]
+    train [50/204] (6s)
+    train [100/204] (8s)
+    train [150/204] (10s)
+    train [200/204] (12s)
+    Done in 12s. Dim=1024, Params=0.60B
+
+  Loading Qwen/Qwen3-0.6B for test...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 121/311 [00:00<00:00, 1197.54it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 1813.51it/s]
+    test [50/99] (3s)
+    Done in 5s. Dim=1024, Params=0.60B
+  Qwen3-0.6B Probe (nested CV):
+    Best C (inner CV): 0.01, Inner CV: 92.7%
+    Outer 5-fold CV: 92.7% +/- 2.6%
+    Locked test: Exact=93.9%, EU=+6.9, Hard=91.2%
+    All C results: {'0.001': 0.9090909090909091, '0.005': 0.9393939393939394, '0.01': 0.9393939393939394, '0.05': 0.9292929292929293, '0.1': 0.9292929292929293, '0.5': 0.9292929292929293, '1.0': 0.9292929292929293, '5.0': 0.9292929292929293, '10.0': 0.9292929292929293}
+    PCA: {3: 0.6262626262626263, 5: 0.6666666666666666, 10: 0.9191919191919192, 25: 0.9292929292929293, 50: 0.9393939393939394, 100: 0.9393939393939394, 200: 0.9393939393939394}
+    Pooling: {'last4_lasttoken': 0.9393939393939394, 'lastlayer_lasttoken': 0.9494949494949495, 'last4_meantoken': 0.8888888888888888, 'mid4_lasttoken': 0.9292929292929293, 'alllayers_lasttoken': 0.9292929292929293}
+    Permutation: mean=34.6%, p=0.0000
+
+================================================================================
+MODEL: Qwen3-1.7B (Qwen/Qwen3-1.7B)
+================================================================================
+
+  Loading Qwen/Qwen3-1.7B for train...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:03<00:03,  3.85s/it]Fetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<00:32,  9.59it/s]Loading weights:  36%|███▌      | 111/311 [00:00<00:00, 638.70it/s]Loading weights:  71%|███████   | 220/311 [00:00<00:00, 840.82it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 806.61it/s]
+    train [50/204] (7s)
+    train [100/204] (9s)
+    train [150/204] (11s)
+    train [200/204] (13s)
+    Done in 13s. Dim=2048, Params=1.72B
+
+  Loading Qwen/Qwen3-1.7B for test...
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:15, 19.40it/s]Loading weights:  35%|███▌      | 110/311 [00:00<00:00, 635.15it/s]Loading weights:  72%|███████▏  | 225/311 [00:00<00:00, 859.51it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 819.62it/s]
+    test [50/99] (3s)
+    Done in 5s. Dim=2048, Params=1.72B
+  Qwen3-1.7B Probe (nested CV):
+    Best C (inner CV): 0.005, Inner CV: 93.6%
+    Outer 5-fold CV: 93.6% +/- 2.9%
+    Locked test: Exact=93.9%, EU=+7.2, Hard=91.2%
+    All C results: {'0.001': 0.9494949494949495, '0.005': 0.9393939393939394, '0.01': 0.9292929292929293, '0.05': 0.9393939393939394, '0.1': 0.9393939393939394, '0.5': 0.9393939393939394, '1.0': 0.9494949494949495, '5.0': 0.9494949494949495, '10.0': 0.9494949494949495}
+    PCA: {3: 0.7575757575757576, 5: 0.9090909090909091, 10: 0.9191919191919192, 25: 0.9393939393939394, 50: 0.9292929292929293, 100: 0.9393939393939394, 200: 0.9393939393939394}
+    Pooling: {'last4_lasttoken': 0.9393939393939394, 'lastlayer_lasttoken': 0.9393939393939394, 'last4_meantoken': 0.9494949494949495, 'mid4_lasttoken': 0.9494949494949495, 'alllayers_lasttoken': 0.9393939393939394}
+    Permutation: mean=34.9%, p=0.0000
+
+================================================================================
+MODEL: Qwen3-4B (Qwen/Qwen3-4B)
+================================================================================
+
+  Loading Qwen/Qwen3-4B for train...
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:05<00:10,  5.46s/it]Fetching 3 files: 100%|██████████| 3/3 [00:05<00:00,  1.82s/it]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   6%|▋         | 25/398 [00:00<00:01, 244.94it/s]Loading weights:  20%|██        | 81/398 [00:00<00:00, 425.96it/s]Loading weights:  35%|███▌      | 140/398 [00:00<00:00, 500.20it/s]Loading weights:  50%|████▉     | 198/398 [00:00<00:00, 531.52it/s]Loading weights:  64%|██████▍   | 256/398 [00:00<00:00, 548.79it/s]Loading weights:  79%|███████▊  | 313/398 [00:00<00:00, 550.12it/s]Loading weights:  95%|█████████▍| 377/398 [00:00<00:00, 562.60it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 531.44it/s]
+    train [50/204] (10s)
+    train [100/204] (12s)
+    train [150/204] (15s)
+    train [200/204] (17s)
+    Done in 17s. Dim=2560, Params=4.02B
+
+  Loading Qwen/Qwen3-4B for test...
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   6%|▋         | 25/398 [00:00<00:01, 246.01it/s]Loading weights:  21%|██        | 82/398 [00:00<00:00, 426.15it/s]Loading weights:  37%|███▋      | 146/398 [00:00<00:00, 514.57it/s]Loading weights:  51%|█████     | 203/398 [00:00<00:00, 529.27it/s]Loading weights:  67%|██████▋   | 267/398 [00:00<00:00, 554.40it/s]Loading weights:  82%|████████▏ | 328/398 [00:00<00:00, 571.70it/s]Loading weights:  97%|█████████▋| 388/398 [00:00<00:00, 579.27it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 541.27it/s]
+    test [50/99] (4s)
+    Done in 6s. Dim=2560, Params=4.02B
+  Qwen3-4B Probe (nested CV):
+    Best C (inner CV): 5.0, Inner CV: 93.2%
+    Outer 5-fold CV: 93.2% +/- 2.4%
+    Locked test: Exact=98.0%, EU=+8.6, Hard=94.1%
+    All C results: {'0.001': 0.9393939393939394, '0.005': 0.9696969696969697, '0.01': 0.9797979797979798, '0.05': 0.9797979797979798, '0.1': 0.9797979797979798, '0.5': 0.9797979797979798, '1.0': 0.9797979797979798, '5.0': 0.9797979797979798, '10.0': 0.98989898989899}
+    PCA: {3: 0.7878787878787878, 5: 0.8787878787878788, 10: 0.9191919191919192, 25: 0.9797979797979798, 50: 0.98989898989899, 100: 0.98989898989899, 200: 0.9797979797979798}
+    Pooling: {'last4_lasttoken': 0.9797979797979798, 'lastlayer_lasttoken': 0.9696969696969697, 'last4_meantoken': 0.9393939393939394, 'mid4_lasttoken': 0.9595959595959596, 'alllayers_lasttoken': 0.9797979797979798}
+    Permutation: mean=32.1%, p=0.0000
+
+================================================================================
+MODEL: Qwen3-8B (Qwen/Qwen3-8B)
+================================================================================
+
+  Loading Qwen/Qwen3-8B for train...
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:07<00:30,  7.65s/it]Fetching 5 files:  40%|████      | 2/5 [00:08<00:10,  3.50s/it]Fetching 5 files: 100%|██████████| 5/5 [00:08<00:00,  1.65s/it]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:41,  9.66it/s]Loading weights:   8%|▊         | 33/399 [00:00<00:02, 132.27it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:01, 185.58it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:01, 231.65it/s]Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 259.31it/s]Loading weights:  40%|████      | 160/399 [00:00<00:00, 276.67it/s]Loading weights:  48%|████▊     | 193/399 [00:00<00:00, 287.31it/s]Loading weights:  57%|█████▋    | 226/399 [00:00<00:00, 296.41it/s]Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 300.91it/s]Loading weights:  73%|███████▎  | 292/399 [00:01<00:00, 305.79it/s]Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 309.02it/s]Loading weights:  90%|████████▉ | 358/399 [00:01<00:00, 311.80it/s]Loading weights:  98%|█████████▊| 391/399 [00:01<00:00, 312.93it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 272.22it/s]
+    train [50/204] (13s)
+    train [100/204] (16s)
+    train [150/204] (18s)
+    train [200/204] (21s)
+    Done in 21s. Dim=4096, Params=8.19B
+
+  Loading Qwen/Qwen3-8B for test...
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:26,  4.60it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:02, 125.17it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:01, 183.46it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:01, 228.75it/s]Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 256.54it/s]Loading weights:  40%|████      | 160/399 [00:00<00:00, 274.46it/s]Loading weights:  48%|████▊     | 193/399 [00:00<00:00, 286.28it/s]Loading weights:  57%|█████▋    | 226/399 [00:00<00:00, 294.43it/s]Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 300.36it/s]Loading weights:  73%|███████▎  | 292/399 [00:01<00:00, 304.76it/s]Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 307.55it/s]Loading weights:  90%|████████▉ | 358/399 [00:01<00:00, 309.40it/s]Loading weights:  98%|█████████▊| 391/399 [00:01<00:00, 310.93it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 269.17it/s]
+    test [50/99] (5s)
+    Done in 7s. Dim=4096, Params=8.19B
+  Qwen3-8B Probe (nested CV):
+    Best C (inner CV): 0.005, Inner CV: 93.6%
+    Outer 5-fold CV: 93.6% +/- 1.9%
+    Locked test: Exact=93.9%, EU=+7.5, Hard=85.3%
+    All C results: {'0.001': 0.9292929292929293, '0.005': 0.9393939393939394, '0.01': 0.9494949494949495, '0.05': 0.9494949494949495, '0.1': 0.9494949494949495, '0.5': 0.9494949494949495, '1.0': 0.9494949494949495, '5.0': 0.9494949494949495, '10.0': 0.9494949494949495}
+    PCA: {3: 0.7171717171717171, 5: 0.8787878787878788, 10: 0.9090909090909091, 25: 0.9393939393939394, 50: 0.9393939393939394, 100: 0.9494949494949495, 200: 0.9393939393939394}
+    Pooling: {'last4_lasttoken': 0.9393939393939394, 'lastlayer_lasttoken': 0.9595959595959596, 'last4_meantoken': 0.9292929292929293, 'mid4_lasttoken': 0.9494949494949495, 'alllayers_lasttoken': 0.9494949494949495}
+    Permutation: mean=33.9%, p=0.0000
+
+================================================================================
+EXPERIMENT 3: ENCODER-ONLY BASELINES
+================================================================================
+
+  DeBERTa-v3-base (microsoft/deberta-v3-base)
+Could not extract SentencePiece model from /home/ubuntu/.cache/huggingface/hub/models--microsoft--deberta-v3-base/snapshots/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/spm.model using sentencepiece library due to 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+  ERROR: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py", line 217, in convert_to_native_format
+    extractor = SentencePieceExtractor(vocab_file)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 152, in __init__
+    requires_backends(self, "sentencepiece")
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/import_utils.py", line 2021, in requires_backends
+    raise ImportError("".join(failed))
+ImportError: 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1920, in extract_vocab_merges_from_model
+    from tiktoken.load import load_tiktoken_bpe
+ModuleNotFoundError: No module named 'tiktoken'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 393, in <module>
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 816, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 1729, in from_pretrained
+    return cls._from_pretrained(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 1915, in _from_pretrained
+    init_kwargs = cls.convert_to_native_format(**init_kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py", line 283, in convert_to_native_format
+    local_kwargs["tokenizer_object"] = converter.converted()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1957, in converted
+    tokenizer = self.tokenizer()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1950, in tokenizer
+    vocab_scores, merges = self.extract_vocab_merges_from_model(self.vocab_file)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1922, in extract_vocab_merges_from_model
+    raise ValueError(
+ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
+
+  DeBERTa-v3-large (microsoft/deberta-v3-large)
+Could not extract SentencePiece model from /home/ubuntu/.cache/huggingface/hub/models--microsoft--deberta-v3-large/snapshots/64a8c8eab3e352a784c658aef62be1662607476f/spm.model using sentencepiece library due to 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+  ERROR: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py", line 217, in convert_to_native_format
+    extractor = SentencePieceExtractor(vocab_file)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 152, in __init__
+    requires_backends(self, "sentencepiece")
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/import_utils.py", line 2021, in requires_backends
+    raise ImportError("".join(failed))
+ImportError: 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1920, in extract_vocab_merges_from_model
+    from tiktoken.load import load_tiktoken_bpe
+ModuleNotFoundError: No module named 'tiktoken'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 393, in <module>
+    tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 816, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 1729, in from_pretrained
+    return cls._from_pretrained(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 1915, in _from_pretrained
+    init_kwargs = cls.convert_to_native_format(**init_kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_tokenizers.py", line 283, in convert_to_native_format
+    local_kwargs["tokenizer_object"] = converter.converted()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1957, in converted
+    tokenizer = self.tokenizer()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1950, in tokenizer
+    vocab_scores, merges = self.extract_vocab_merges_from_model(self.vocab_file)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py", line 1922, in extract_vocab_merges_from_model
+    raise ValueError(
+ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`.
+
+  BERT-large (bert-large-uncased)
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 216/391 [00:00<00:00, 2159.40it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2238.24it/s]
+[1mBertModel LOAD REPORT[0m from: bert-large-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    train [100/204]
+    train [200/204]
+  BERT-large (encoder):
+    Best C (inner CV): 0.1, Inner CV: 87.8%
+    Outer 5-fold CV: 87.8% +/- 5.3%
+    Locked test: Exact=90.9%, EU=+6.2, Hard=85.3%
+    All C results: {'0.001': 0.8484848484848485, '0.005': 0.8686868686868687, '0.01': 0.8787878787878788, '0.05': 0.898989898989899, '0.1': 0.9090909090909091, '0.5': 0.9090909090909091, '1.0': 0.9090909090909091, '5.0': 0.8888888888888888, '10.0': 0.8888888888888888}
+
+  BERT-base (bert-base-uncased)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2890.22it/s]
+[1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    train [100/204]
+    train [200/204]
+  BERT-base (encoder):
+    Best C (inner CV): 5.0, Inner CV: 89.7%
+    Outer 5-fold CV: 89.7% +/- 3.5%
+    Locked test: Exact=90.9%, EU=+6.1, Hard=88.2%
+    All C results: {'0.001': 0.8484848484848485, '0.005': 0.8686868686868687, '0.01': 0.8888888888888888, '0.05': 0.8888888888888888, '0.1': 0.8888888888888888, '0.5': 0.8888888888888888, '1.0': 0.898989898989899, '5.0': 0.9090909090909091, '10.0': 0.9090909090909091}
+
+================================================================================
+EXPERIMENT 4: TEXT BASELINES
+================================================================================
+
+  TF-IDF + LogReg
+  TF-IDF (1-3gram):
+    Best C (inner CV): 0.01, Inner CV: 42.2%
+    Outer 5-fold CV: 42.2% +/- 2.1%
+    Locked test: Exact=45.5%, EU=-12.4, Hard=38.2%
+    All C results: {'0.001': 0.41414141414141414, '0.005': 0.45454545454545453, '0.01': 0.45454545454545453, '0.05': 0.4444444444444444, '0.1': 0.43434343434343436, '0.5': 0.42424242424242425, '1.0': 0.41414141414141414, '5.0': 0.40404040404040403, '10.0': 0.40404040404040403}
+  Majority class: Exact=42.4%, EU=-17.4
+  Uniform random: 24.8% +/- 4.4%
+
+================================================================================
+EXPERIMENT 5: LEARNING CURVES (probe vs training set size)
+================================================================================
+
+  Qwen2.5-7B learning curve:
+    n=  20: 83.6% +/- 3.8%
+    n=  30: 90.5% +/- 2.9%
+    n=  50: 92.7% +/- 3.1%
+    n=  75: 94.7% +/- 1.6%
+    n= 100: 97.2% +/- 2.2%
+    n= 125: 98.2% +/- 1.0%
+    n= 150: 98.2% +/- 1.5%
+    n= 175: 98.2% +/- 0.8%
+    n= 200: 98.6% +/- 0.5%
+    n= 204: 100.0% +/- 0.0%
+
+  Qwen2.5-0.5B learning curve:
+    n=  20: 73.1% +/- 9.4%
+    n=  30: 82.6% +/- 7.3%
+    n=  50: 88.3% +/- 2.3%
+    n=  75: 91.3% +/- 1.2%
+    n= 100: 93.7% +/- 2.1%
+    n= 125: 94.9% +/- 2.1%
+    n= 150: 96.0% +/- 0.9%
+    n= 175: 96.8% +/- 2.2%
+    n= 200: 98.2% +/- 1.2%
+    n= 204: 99.0% +/- 0.0%
+
+  Mistral-7B learning curve:
+    n=  20: 87.5% +/- 2.4%
+    n=  30: 91.1% +/- 1.5%
+    n=  50: 92.3% +/- 1.9%
+    n=  75: 93.1% +/- 1.2%
+    n= 100: 94.9% +/- 0.9%
+    n= 125: 95.2% +/- 1.0%
+    n= 150: 96.2% +/- 0.8%
+    n= 175: 95.6% +/- 1.0%
+    n= 200: 95.8% +/- 0.8%
+    n= 204: 96.0% +/- 0.0%
+  Skipping Gemma-2-9B (not in cache)
+
+  Qwen3-8B learning curve:
+    n=  20: 80.4% +/- 5.5%
+    n=  30: 86.7% +/- 3.3%
+    n=  50: 91.7% +/- 1.6%
+    n=  75: 92.3% +/- 2.6%
+    n= 100: 93.7% +/- 2.1%
+    n= 125: 94.9% +/- 1.1%
+    n= 150: 95.2% +/- 1.0%
+    n= 175: 94.5% +/- 0.8%
+    n= 200: 94.7% +/- 0.4%
+    n= 204: 93.9% +/- 0.0%
+
+================================================================================
+EXPERIMENT 6: CROSS-ARCHITECTURE TRANSFER
+================================================================================
+Train probe on Model A's hidden states, test on Model B's
+(Expected: poor, but interesting if some transfer exists)
+  Qwen2.5-7B -> Mistral-7B: 52.5% (PCA d=50)
+  Skipping Qwen2.5-7B -> Gemma-2-9B (models not cached)
+  Skipping Mistral-7B -> Gemma-2-9B (models not cached)
+  Qwen2.5-7B -> Qwen3-8B: 46.5% (PCA d=50)
+  Qwen2.5-0.5B -> Qwen3-0.6B: 40.4% (PCA d=50)
+
+================================================================================
+EXPERIMENT 7: PROBE-GUIDED CONTROL (Qwen2.5-7B)
+================================================================================
+  Probe exact: 100.0%
+  Loading Qwen2.5-7B for generation...
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:55,  6.08it/s]Loading weights:   9%|▊         | 29/339 [00:00<00:02, 128.93it/s]Loading weights:  17%|█▋        | 58/339 [00:00<00:01, 191.80it/s]Loading weights:  26%|██▌       | 88/339 [00:00<00:01, 230.12it/s]Loading weights:  34%|███▎      | 114/339 [00:00<00:00, 232.11it/s]Loading weights:  44%|████▎     | 148/339 [00:00<00:00, 264.72it/s]Loading weights:  52%|█████▏    | 176/339 [00:00<00:00, 261.03it/s]Loading weights:  61%|██████▏   | 208/339 [00:00<00:00, 276.40it/s]Loading weights:  70%|██████▉   | 237/339 [00:01<00:00, 272.45it/s]Loading weights:  79%|███████▉  | 267/339 [00:01<00:00, 277.81it/s]Loading weights:  87%|████████▋ | 296/339 [00:01<00:00, 274.37it/s]Loading weights:  97%|█████████▋| 328/339 [00:01<00:00, 285.23it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 250.56it/s]
+  Generating probe-guided responses...
+Traceback (most recent call last):
+  File "/home/ubuntu/mega_experiments.py", line 699, in <module>
+    resp = generate_response(TEMPLATES[action].format(q=ex["query"]))
+  File "/home/ubuntu/mega_experiments.py", line 682, in generate_response
+    text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 3071, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 512, in render_jinja_template
+    compiled_template = _compile_jinja_template(chat_template)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 419, in _compile_jinja_template
+    return _cached_compile_jinja_template(chat_template)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/chat_template_utils.py", line 472, in _cached_compile_jinja_template
+    raise ImportError(
+ImportError: apply_chat_template requires jinja2>=3.1.0 to be installed. Your version is 3.0.3.

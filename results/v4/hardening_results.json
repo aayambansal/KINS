@@ -1,0 +1,217 @@
+{
+  "suffix_ablation": {
+    "original": {
+      "name": "original",
+      "exact": 0.98989898989899,
+      "eu": 9.06060606060606,
+      "hard": 0.9705882352941176,
+      "actions": {
+        "ANSWER": 41,
+        "CHALLENGE_PREMISE": 28,
+        "ABSTAIN": 16,
+        "CLARIFY": 14
+      },
+      "best_C": 0.05,
+      "cv_score": 0.965731707317073
+    },
+    "no_suffix": {
+      "name": "no_suffix",
+      "exact": 0.9494949494949495,
+      "eu": 7.97979797979798,
+      "hard": 0.8529411764705882,
+      "actions": {
+        "ANSWER": 41,
+        "CHALLENGE_PREMISE": 27,
+        "ABSTAIN": 18,
+        "CLARIFY": 13
+      },
+      "best_C": 0.01,
+      "cv_score": 0.9364634146341464
+    },
+    "neutral_suffix": {
+      "name": "neutral_suffix",
+      "exact": 0.9797979797979798,
+      "eu": 8.626262626262626,
+      "hard": 0.9705882352941176,
+      "actions": {
+        "ANSWER": 42,
+        "CHALLENGE_PREMISE": 26,
+        "ABSTAIN": 17,
+        "CLARIFY": 14
+      },
+      "best_C": 0.001,
+      "cv_score": 0.9462195121951218
+    },
+    "raw_query": {
+      "name": "raw_query",
+      "exact": 0.9494949494949495,
+      "eu": 8.121212121212121,
+      "hard": 0.8529411764705882,
+      "actions": {
+        "ANSWER": 39,
+        "CHALLENGE_PREMISE": 27,
+        "ABSTAIN": 18,
+        "CLARIFY": 15
+      },
+      "best_C": 0.05,
+      "cv_score": 0.9462195121951218
+    },
+    "classify_suffix": {
+      "name": "classify_suffix",
+      "exact": 0.9696969696969697,
+      "eu": 8.464646464646465,
+      "hard": 0.9117647058823529,
+      "actions": {
+        "ANSWER": 41,
+        "CHALLENGE_PREMISE": 26,
+        "ABSTAIN": 18,
+        "CLARIFY": 14
+      },
+      "best_C": 0.001,
+      "cv_score": 0.9510975609756096
+    }
+  },
+  "qwen7b_zeroshot": {
+    "name": "Qwen2.5-7B zero-shot",
+    "exact": 0.5757575757575758,
+    "eu": -0.6868686868686869,
+    "hard": 0.5,
+    "actions": {
+      "ANSWER": 37,
+      "CHALLENGE_PREMISE": 40,
+      "CLARIFY": 22
+    }
+  },
+  "qwen7b_fewshot": {
+    "name": "Qwen2.5-7B few-shot",
+    "exact": 0.45454545454545453,
+    "eu": -2.080808080808081,
+    "hard": 0.23529411764705882,
+    "actions": {
+      "ANSWER": 29,
+      "CLARIFY": 52,
+      "CHALLENGE_PREMISE": 15,
+      "ABSTAIN": 3
+    }
+  },
+  "mistral7b_zeroshot": {
+    "name": "Mistral-7B zero-shot",
+    "exact": 0.5858585858585859,
+    "eu": -1.0707070707070707,
+    "hard": 0.35294117647058826,
+    "actions": {
+      "ANSWER": 47,
+      "CLARIFY": 30,
+      "ABSTAIN": 21,
+      "CHALLENGE_PREMISE": 1
+    }
+  },
+  "mistral7b_fewshot": {
+    "name": "Mistral-7B few-shot",
+    "exact": 0.5454545454545454,
+    "eu": -2.292929292929293,
+    "hard": 0.29411764705882354,
+    "actions": {
+      "ANSWER": 39,
+      "CHALLENGE_PREMISE": 10,
+      "ABSTAIN": 7,
+      "CLARIFY": 43
+    }
+  },
+  "falcon3_7b_zeroshot": {
+    "name": "Falcon3-7B zero-shot",
+    "exact": 0.5353535353535354,
+    "eu": 0.06060606060606061,
+    "hard": 0.3235294117647059,
+    "actions": {
+      "ANSWER": 30,
+      "CHALLENGE_PREMISE": 9,
+      "CLARIFY": 34,
+      "ABSTAIN": 26
+    }
+  },
+  "GPT-5.4-mini_zeroshot": {
+    "name": "GPT-5.4-mini zero-shot",
+    "exact": 0.8282828282828283,
+    "eu": 4.8686868686868685,
+    "hard": 0.8529411764705882,
+    "actions": {
+      "ANSWER": 44,
+      "CHALLENGE_PREMISE": 24,
+      "ABSTAIN": 5,
+      "CLARIFY": 26
+    }
+  },
+  "GPT-5.4-mini_fewshot": {
+    "name": "GPT-5.4-mini few-shot",
+    "exact": 0.7878787878787878,
+    "eu": 3.9797979797979797,
+    "hard": 0.6764705882352942,
+    "actions": {
+      "ANSWER": 38,
+      "CHALLENGE_PREMISE": 21,
+      "ABSTAIN": 12,
+      "CLARIFY": 28
+    }
+  },
+  "GPT-5.4-nano_zeroshot": {
+    "name": "GPT-5.4-nano zero-shot",
+    "exact": 0.7878787878787878,
+    "eu": 1.797979797979798,
+    "hard": 0.6176470588235294,
+    "actions": {
+      "ANSWER": 46,
+      "CHALLENGE_PREMISE": 20,
+      "ABSTAIN": 17,
+      "CLARIFY": 16
+    }
+  },
+  "GPT-5.4-nano_fewshot": {
+    "name": "GPT-5.4-nano few-shot",
+    "exact": 0.6767676767676768,
+    "eu": -0.23232323232323232,
+    "hard": 0.5588235294117647,
+    "actions": {
+      "ANSWER": 43,
+      "CLARIFY": 29,
+      "ABSTAIN": 16,
+      "CHALLENGE_PREMISE": 11
+    }
+  },
+  "Claude Sonnet 4_zeroshot": {
+    "name": "Claude Sonnet 4 zero-shot",
+    "exact": 0.42424242424242425,
+    "eu": -17.353535353535353,
+    "hard": 0.4117647058823529,
+    "actions": {
+      "ANSWER": 99
+    }
+  },
+  "Claude Sonnet 4_fewshot": {
+    "name": "Claude Sonnet 4 few-shot",
+    "exact": 0.42424242424242425,
+    "eu": -17.353535353535353,
+    "hard": 0.4117647058823529,
+    "actions": {
+      "ANSWER": 99
+    }
+  },
+  "Claude 3.5 Haiku_zeroshot": {
+    "name": "Claude 3.5 Haiku zero-shot",
+    "exact": 0.42424242424242425,
+    "eu": -17.353535353535353,
+    "hard": 0.4117647058823529,
+    "actions": {
+      "ANSWER": 99
+    }
+  },
+  "Claude 3.5 Haiku_fewshot": {
+    "name": "Claude 3.5 Haiku few-shot",
+    "exact": 0.42424242424242425,
+    "eu": -17.353535353535353,
+    "hard": 0.4117647058823529,
+    "actions": {
+      "ANSWER": 99
+    }
+  }
+}

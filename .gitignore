@@ -1,0 +1,33 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+.env
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editor
+.claude/
+.vscode/
+*.swp
+
+# Data artifacts (too large / experiment logs)
+data/experiment_log.txt
+data/reviewer_results.json

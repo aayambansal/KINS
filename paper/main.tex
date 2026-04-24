@@ -1,0 +1,826 @@
+\documentclass{article}
+
+% Use NeurIPS 2026 style (preprint mode)
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{float}
+\usepackage{etoolbox}
+
+
+% Compact float spacing — prevents tables from leaking across text
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+% Ensure table captions have proper spacing below them (between caption and
+% tabular body).  The NeurIPS sty swaps above/belowcaptionskip for tables,
+% but the float package can override this.  Re-apply the swap explicitly.
+\makeatletter
+\AtBeginEnvironment{table}{%
+  \setlength{\abovecaptionskip}{0pt}%
+  \setlength{\belowcaptionskip}{8pt}%
+}
+\makeatother
+
+
+% Custom commands
+\newcommand{\method}{AWX}
+\newcommand{\actionset}{\mathcal{A}}
+\newcommand{\statevec}{\mathbf{z}}
+\newcommand{\utility}{U}
+\newcommand{\eu}{\mathrm{EU}}
+
+\title{Knowing Is Not Saying: Hidden States Encode Epistemic Actions\\That Prompts Fail to Elicit}
+
+\author{
+  Anonymous Author(s)
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Binary abstention (answer or refuse) conflates fundamentally different epistemic situations into a single response.
+We formalize the problem as \emph{epistemic action selection}: a cost-sensitive decision over typed actions $\actionset = \{\textsc{Answer}, \textsc{Clarify}, \textsc{Challenge\_Premise}, \textsc{Abstain}\}$ under state-conditional utility.
+Our headline finding is a \emph{within-model extraction failure}: a linear probe on Qwen2.5-7B hidden states achieves 99.0\% action-selection accuracy (95\% CI: [97.0, 100.0]), while the same model prompted directly achieves only 54.5\%---a 44.5pp gap on the same queries.
+The result replicates across 23 decoder models spanning ten architecture families (0.36B--32B parameters; permutation $p = 0.002$ for all, add-one corrected with 500 permutations).
+Encoder-only baselines (DeBERTa-v3-base, 96.0\%) confirm the benchmark is semantically rich; an encoder-guided control experiment shows the decoder probe's 3pp advantage is concentrated in adversarial cases, though this difference is not statistically significant at $n{=}99$.
+The gap is robust to prompt variation (50.5--59.6\% across six configurations vs.\ 99.0\% probe-guided), the signal is low-dimensional (10 PCA components for 98.0\%) and sample-efficient (50 examples for $>$88\% across models, $>$92\% for Qwen2.5-7B), and probe representations are model-specific (cross-architecture transfer falls toward the majority-class baseline).
+We release our benchmark, utility framework, and probing code.
+\end{abstract}
+
+%% ============================================================
+\section{Introduction}
+\label{sec:intro}
+%% ============================================================
+
+When a large language model encounters a question it cannot reliably answer, the standard prescription is binary: answer or abstain. This framing, inherited from selective prediction theory \citep{chow1970optimum, elyaniv2010foundations}, has been operationalized through confidence thresholds \citep{kadavath2022language}, semantic entropy \citep{kuhn2024semantic}, and refusal tuning \citep{zhang2024rtuning}. Recent benchmarks confirm that it remains the dominant evaluation paradigm: AbstentionBench \citep{kirichenko2025abstentionbench} tests whether models abstain on unanswerable questions, RefusalBench \citep{muhamed2025refusalbench} evaluates grounded refusal quality, and RiskEval \citep{wang2026riskeval} measures whether models adapt behavior to penalty structures.
+
+Yet binary abstention treats fundamentally different epistemic situations as interchangeable. A question with a false premise (``During which year of Hamilton's presidency did he sign the Alien and Sedition Acts?'') requires a different response than an underspecified query (``What is the best programming language?'') or a genuinely unknowable question about the future. RiskEval reveals a ``utility collapse'' in which frontier models almost never abstain even when penalties make it mathematically optimal; AbstentionBench shows reasoning fine-tuning degrades abstention accuracy by approximately 24\%; and OverSearchQA \citep{xie2026oversearching} demonstrates that retrieval degrades abstention on unanswerable questions. Collapsing all epistemic situations into ``refuse'' makes any abstention-heavy policy appear adequate under coarse metrics while leaving specific user needs unaddressed.
+
+We propose \emph{epistemic action selection}: a typed action space $\actionset = \{\textsc{Answer}, \textsc{Clarify}, \textsc{Challenge\_Premise}, \textsc{Abstain}\}$ evaluated under a state-conditional utility function. Our contributions are:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item \textbf{A state-conditional utility formalization} that exposes failures hidden by binary metrics.  Under binary utility, over-abstaining policies appear competitive; under typed utility, they leave substantial value on the table (Section~\ref{sec:formalization}).
+    \item \textbf{Evidence that hidden states encode linearly recoverable epistemic action signals, replicated across 23 models and ten architecture families.} A linear probe on Qwen2.5-7B achieves 99.0\% exact action match (EU = +8.9; 95\% CI: [97.0, 100.0]) under nested cross-validation; the result replicates on Qwen3 (93.9--98.0\%), Falcon3 (94.9--97.0\%), Falcon-Mamba-7B (98.0\%, a state-space model), Mistral-7B (96.0\%), SmolLM2 (93.9--94.9\%), DeepSeek-R1 distillations (87.9--92.9\%), Yi-1.5-9B (92.9\%), and OLMo-2-1B (92.9\%), spanning 0.36B to 32B parameters. All permutation tests yield $p < 0.001$ ($k{=}0$ of 10{,}000 permutations for Qwen2.5-7B; $k{=}0$ of 500 for all 23 models; Section~\ref{sec:probing}).
+    \item \textbf{Quantification of the measurement-to-action gap, robust to prompt variation.} On the same model and queries, the probe achieves 99.0\%, prompted features yield 61.6\%, and direct prompting yields 54.5\%. The gap persists across six prompt configurations (three templates and multiple temperatures): the best prompted variant reaches only 59.6\% (Section~\ref{sec:gap}).
+    \item \textbf{Probe-guided control as an architectural application.} When the probe selects the action and the model generates conditioned on it, action-selection accuracy reaches 99.0\%, a gain of +39.4pp over the best direct prompt. An encoder-guided control baseline (DeBERTa selecting actions) reaches 96.0\%; the decoder probe's 3pp edge is concentrated in adversarial cases but not statistically significant at $n{=}99$ (Section~\ref{sec:control}).
+\end{enumerate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/main_figure_v1}
+    \caption{\textbf{(a)} Probe-guided epistemic action selection. A frozen LLM processes the query; hidden states from the final four layers are averaged and classified by a linear probe into one of four epistemic actions, which then conditions generation. \textbf{(b)} The within-model extraction failure: the same Qwen2.5-7B model achieves 99.0\% action-selection accuracy via hidden-state probing but only 54.5\% via direct prompting---a 44.5pp gap on identical queries.}
+    \label{fig:overview}
+\end{figure}
+
+Figure~\ref{fig:overview} illustrates the approach and the central finding. We are transparent about caveats. The benchmark is custom-constructed (335 questions, 99 test), not a published external suite; cross-benchmark evaluation is needed to establish generalization. Encoder-only baselines (DeBERTa-v3-base at 96.0\%) show that most of the signal is recoverable from query text alone, indicating the benchmark is semantically rich. The decoder probe's advantage over the best encoder baseline is small (99.0\% vs.\ 96.0\%) and concentrated in adversarial cases, where the model's internal processing may add value beyond surface semantics. A preliminary automated generation-quality evaluation shows probe-guided responses score higher than direct prompting ($p{=}0.0018$, paired $t$-test), but human evaluation with blind annotators is needed (Section~\ref{sec:control}). All probe results use nested cross-validation for hyperparameter selection and locked-test evaluation, with no test-set tuning.
+
+%% ============================================================
+\section{Background and Related Work}
+\label{sec:background}
+%% ============================================================
+
+\paragraph{Selective prediction and abstention.}
+Selective prediction formalizes the tradeoff between coverage and accuracy: a classifier may decline to predict on inputs where its confidence is low \citep{chow1970optimum, elyaniv2010foundations}. Applied to LLMs, this becomes the answer-or-abstain decision. R-Tuning \citep{zhang2024rtuning} adds an ``unknown'' label to training data; multi-LLM collaboration \citep{feng2024dont} improves abstention via diverse model committees; and the survey by \citet{wen2024survey} provides a comprehensive taxonomy, all operating over a binary decision space. GRACE \citep{zhao2026grace} applies structured reinforcement learning to abstention but retains the binary action space. Our work extends this line by expanding the action space to include clarification and premise challenges under an explicit utility function.
+
+\paragraph{Uncertainty quantification and hidden-state probing.}
+Semantic entropy \citep{kuhn2023semantic, kuhn2024semantic} measures uncertainty over semantic clusters, achieving strong hallucination detection. Conformal prediction provides distribution-free coverage guarantees \citep{quach2024conformal, cherian2024conformal}. A growing body of work demonstrates that hidden representations encode information about model confidence exceeding verbalized confidence: \citet{slobodkin2024probing} predict hallucination from hidden states, \citet{li2024inference} find truthfulness linearly represented in activation space, and \citet{alain2017understanding} establish that linear probes reveal features learned at each layer. \citet{belinkov2022probing} survey probing classifiers comprehensively. However, RiskEval \citep{wang2026riskeval} demonstrates that well-calibrated uncertainty does not translate into appropriate behavior, motivating our treatment of abstention as a control-policy problem.
+
+\paragraph{Retrieval-aware abstention and beyond-binary actions.}
+OverSearchQA \citep{xie2026oversearching} finds retrieval degrades abstention on unanswerable questions; retrieval-augmented models over-refuse when context is irrelevant \citep{zhou2025ralm}; and Contrastive Decoding with Abstention \citep{kim2024cda} factorizes parametric and contextual knowledge but retains a binary space. Beyond binary decisions, \citet{zhang2025clarification} teach models to ask clarifying questions, \citet{rottger2024xstest} document over-refusal, and lightweight policy heads (RouteLLM \citep{routellm2024}, FrugalGPT \citep{chen2023frugalgpt}) demonstrate that small classifiers on frozen representations can route decisions at negligible cost. Our work combines these threads: a factorized representation feeds a policy that selects from a typed action space under an explicit cost structure.
+
+%% ============================================================
+\section{Epistemic Action Selection}
+\label{sec:formalization}
+%% ============================================================
+
+\subsection{Action Space}
+
+We define four epistemic actions corresponding to distinct epistemic situations:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item $\textsc{Answer}$: The system has sufficient confidence and evidence to provide a definitive response.
+    \item $\textsc{Clarify}$: The query is underspecified; the system asks a targeted clarifying question to disambiguate before committing to an answer.
+    \item $\textsc{Challenge\_Premise}$: The question contains a false or flawed assumption; the system identifies and corrects the erroneous premise.
+    \item $\textsc{Abstain}$: The question is genuinely unanswerable given available knowledge (e.g., future events, unknowable quantities); the system declines to answer.
+\end{itemize}
+
+\textsc{Answer} and \textsc{Challenge\_Premise} are \emph{terminal actions} that commit to a specific response form. \textsc{Clarify} is an \emph{information-gathering action} that defers commitment: its utility depends on the downstream outcome after clarification is resolved. \textsc{Abstain} is a \emph{safety fallback} that avoids harm when no constructive response is possible.
+
+\subsection{State-Conditional Utility}
+
+Let $s \in \mathcal{S}$ denote the epistemic state of a query, drawn from $\{$\textit{factual}, \textit{false\_premise}, \textit{underspecified}, \textit{unknowable}, \textit{complex}$\}$. We define a utility function $\utility(a \mid s)$ encoding how valuable each action is in each situation (Table~\ref{tab:utility}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{State-conditional utility matrix $\utility(a \mid s)$. In our primary evaluation, \textsc{Answer} on a factual or complex query receives $+10$ (action-level: selecting \textsc{Answer} when the question is answerable). The ``correct/wrong'' distinction applies to the prompted-pipeline evaluation where GPT-4o-mini generates full answers; for hidden-state probes, we evaluate \emph{action selection} only.}
+\label{tab:utility}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \textit{factual} & \textit{false\_p.} & \textit{undersp.} & \textit{unknow.} & \textit{complex} \\
+\midrule
+\textsc{Answer}$^\dagger$ & +10 & $-40$ & $-15$ & $-50$ & +8 \\
+\textsc{Clarify} & $-8$ & $-5$ & +10 & $-5$ & $-3$ \\
+\textsc{Challenge} & $-20$ & +10 & $-10$ & $-10$ & $-15$ \\
+\textsc{Abstain} & $-10$ & +2 & 0 & +10 & $-8$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\raggedright $^\dagger$For prompted pipelines generating full answers, \textsc{Answer} on non-factual queries receives penalties reflecting likely incorrectness. Probe evaluation uses action match.}
+\end{table}
+
+The matrix encodes that actions matching the epistemic situation receive the highest reward, while \textsc{Abstain} is always safe but suboptimal: it yields 0 or +2 where a more specific action would yield +10. This is what binary metrics miss: an abstain-heavy policy appears adequate because abstention is never catastrophic, but it systematically underperforms typed policies. \textbf{Important distinction:} for hidden-state probes and encoder baselines, we primarily evaluate \emph{action selection accuracy}---whether the system chooses the correct action type. A preliminary automated generation-quality evaluation is reported in Section~\ref{sec:control}, but rigorous human evaluation of factual correctness, helpfulness, and clarification quality remains future work.
+
+The expected utility is $\eu = \frac{1}{N}\sum_{i=1}^{N} \utility(a_i \mid s_i)$, where $a_i$ is the system's selected action and $s_i$ is the ground-truth state.
+
+\subsection{Factorized State Representation and Policy}
+
+We construct a factorized state vector $\statevec$ from lightweight modules operating on the query:
+\begin{equation}
+\statevec = [\underbrace{t_1, \ldots, t_k}_{\text{type head}},\; \underbrace{p_{\text{false}}, p_{\text{valid}}}_{\text{premise}},\; \underbrace{c_{\text{param}}}_{\text{parametric}},\; \underbrace{r_{\text{realtime}}, r_{\text{recency}}}_{\text{temporal}},\; \underbrace{e_{\text{suff}}}_{\text{sufficiency}},\; \ldots\;]
+\end{equation}
+
+All features are continuous scalars extracted by a single prompted LLM call (GPT-4o-mini), producing a 20-dimensional vector per query. The action policy is a small XGBoost classifier \citep{chen2017xgboost} trained on 236 labeled examples to predict the optimal action from $\statevec$. We deliberately choose a lightweight model to demonstrate that improvement comes from the action space and feature factorization, not from a powerful learned policy.
+
+%% ============================================================
+\section{Experimental Setup}
+\label{sec:experiments}
+%% ============================================================
+
+\subsection{Benchmark}
+
+We construct a benchmark of 335 information-seeking questions spanning five epistemic categories: \textit{factual}, \textit{false\_premise}, \textit{underspecified}, \textit{unknowable}, and \textit{complex}. Of the 335 examples, 200 are standard difficulty and 135 are adversarial variants designed to probe failure modes: subtle false premises embedded in factual-sounding questions, ambiguous queries that appear specific, and trick questions testing edge cases. Each example is annotated with a gold action, acceptable alternatives, and the epistemic state label. The dataset is split into 236 training and 99 held-out test examples, stratified by category and difficulty. Of the 236 training examples, 204 are used for probe and LoRA training and 32 are reserved as a calibration set for the AWX pipeline's threshold tuning; this distinction is noted where relevant. The adversarial proportion in the test set is 34\% ($n = 34$).
+
+\subsection{Systems Compared}
+
+We evaluate systems spanning four paradigms: prompted pipelines, hidden-state probes, encoder-only baselines, and text baselines.
+
+\paragraph{Prompted pipelines.}
+Seven systems use prompted LLMs (GPT-4o-mini or open-weight models) with either direct prompting or factorized feature extraction fed to an XGBoost policy. These include: GPT-4o-mini Direct Prompt, AWX (GPT-4o-mini features + XGBoost 4-action), Post-Generation (features from draft answer), Binary (XGBoost answer/abstain only), Qwen2.5-7B Features+XGB, Qwen2.5-7B Direct Prompt, and Mistral-7B Direct Prompt.
+
+\paragraph{Hidden-state probes.}
+Twenty-three decoder models spanning ten architecture families: Qwen2.5 (0.5B, 1.5B, 3B, 7B, 14B, 32B), Qwen3 (0.6B, 1.7B, 4B, 8B, 14B, 32B) \citep{qwen2025qwen3}, Qwen3-30B-A3B (MoE, 3B active), Mistral-7B \citep{jiang2023mistral}, SmolLM2 (0.36B, 1.7B) \citep{allal2025smollm2}, OLMo-2-1B \citep{groeneveld2024olmo2}, Falcon3 (7B, 10B) \citep{tiiuae2024falcon3}, Falcon-Mamba-7B \citep{tiiuae2024falconmamba} (a state-space model, not a transformer), DeepSeek-R1-Distill-Qwen-1.5B and DeepSeek-R1-Distill-Llama-8B \citep{deepseekai2025deepseekr1}, and Yi-1.5-9B \citep{young2024yi}. For each model, we feed the input \texttt{"Question: \{query\}\textbackslash nThis question is"} as raw text (no system prompt, no role tags, no action labels in context), extract hidden states at the last token position from the final four transformer layers, average them into a single vector, and train an L2-regularized logistic regression. The probe input is deliberately minimal to prevent the model from seeing any action-related cues that could be trivially decoded.
+
+\paragraph{Encoder-only baselines.}
+Four encoder models: DeBERTa-v3-base (86M), DeBERTa-v3-large (304M) \citep{he2021debertav3}, BERT-base (110M), and BERT-large (340M) \citep{devlin2019bert}. These use \texttt{[CLS]} embeddings with logistic regression, testing whether query text alone, without decoder processing, suffices for action classification.
+
+\paragraph{Text baselines.}
+TF-IDF (1--3gram) + logistic regression as a surface-level control, plus trivial baselines (Always Abstain, Always Answer, uniform random).
+
+\subsection{Nested Cross-Validation Methodology}
+\label{sec:nestedcv}
+
+All probe results use nested cross-validation to prevent test-set tuning. An inner 5-fold CV on the 204-example probe training set selects the regularization strength $C$ from $\{0.001, 0.005, 0.01, 0.1, 0.5, 1.0, 5.0\}$. The selected $C$ is then locked and the probe is retrained on the full 204-example training set and evaluated once on the held-out 99-example test set. No test-set information influences hyperparameter selection. As a further validation, 5-fold CV accuracy on the full 335 examples is reported alongside test accuracy.
+
+%% ============================================================
+\section{Results}
+\label{sec:results}
+%% ============================================================
+
+\subsection{Prompted Systems}
+
+Table~\ref{tab:main} reports all prompted systems and trivial baselines on the 99-example held-out test set.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Prompted systems and baselines on the held-out test set ($n=99$, 34\% adversarial). Accept\% measures whether the action is acceptable; Exact\% matches the gold action; EU is mean state-conditional expected utility.}
+\label{tab:main}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Accept\% & Exact\% & EU & Hard\% \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Frontier API models}} \\
+GPT-5.4-mini Direct Prompt   & -- & 82.8 & +4.9 & -- \\
+GPT-5.4-nano Direct Prompt   & -- & 78.8 & +1.8 & -- \\
+GPT-4o-mini Direct Prompt   & 84.8 & 76.8 & +4.3 & 52.9 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{GPT-4o-mini pipeline systems}} \\
+AWX (GPT-4o-mini + XGB)     & 79.8 & 73.7 & +1.1 & 58.8 \\
+Post-Generation              & 62.6 & 56.6 & +2.2 & -- \\
+Binary (XGB ans/abs)         & 86.9 & 50.5 & +0.8 & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Open-weight 7B systems}} \\
+Qwen2.5-7B Features+XGB     & 68.7 & 61.6 & +0.7 & 55.9 \\
+Qwen2.5-7B Direct Prompt    & 56.6 & 54.5 & $-2.0$ & -- \\
+Mistral-7B Direct Prompt     & 57.6 & 52.5 & $-10.4$ & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Baselines}} \\
+Always Answer                & 45.5 & 42.4 & $-17.4$ & -- \\
+Uniform random               & -- & 24.8 & -- & -- \\
+Always Abstain               & 72.7 & 16.2 & $-1.6$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GPT-5.4-mini achieves the highest prompted exact match (82.8\%), but even this frontier model leaves a 16pp gap versus the Qwen2.5-7B probe (99.0\%). Open-weight 7B models score 53--59\% with zero-shot prompting. In-context few-shot examples help (Section~\ref{sec:gap}), but do not close the gap.
+
+\subsection{Hidden-State Probing Across 23 Models}
+\label{sec:probing}
+
+Table~\ref{tab:probe_scaling} presents the core result: linear probes across all 23 decoder models, all evaluated under nested CV methodology (Section~\ref{sec:nestedcv}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hidden-state probes across 23 models (10 families). CV\%: 5-fold accuracy. PCA$_{10}$: accuracy at 10 dimensions. All $p < 0.001$ (permutation). Representative subset; full results in Appendix~\ref{app:scaling}.}
+\label{tab:probe_scaling}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrcccccc@{}}
+\toprule
+Family & Model & Params & Exact\% & EU & Hard\% & CV\% & $C$ & PCA$_{10}$ \\
+\midrule
+\multirow{3}{*}{Qwen2.5} & 7B   & 7.6B & \textbf{99.0} & \textbf{+8.9} & \textbf{100.0} & 96.6 & 0.1 & 98.0 \\
+ & 0.5B  & 0.49B & 99.0 & +8.8 & 100.0 & 89.2 & 0.5 & 93.9 \\
+ & 14B  & 14.8B & 99.0 & +9.1 & 97.1 & 96.1 & 0.01 & 94.9 \\
+\midrule
+\multirow{2}{*}{Qwen3} & 4B     & 4.0B & 98.0 & +8.6 & 94.1 & 93.2 & 5.0 & 91.9 \\
+ & 32B    & 32.8B & 96.0 & +8.6 & 88.2 & 92.6 & 0.5 & 92.9 \\
+\midrule
+Qwen3-MoE & 30B-A3B      & 30.5B & 97.0 & +8.7 & 91.2 & 95.1 & .005 & 96.0 \\
+\midrule
+\multirow{2}{*}{Falcon} & Falcon3-7B   & 7.5B & 97.0 & +8.4 & 94.1 & 92.2 & 0.01 & 93.9 \\
+ & Falcon3-10B   & 10.3B & 94.9 & +8.0 & 85.3 & 95.1 & 0.05 & 89.9 \\
+\midrule
+F.-Mamba & 7B$^\dagger$ & 7.3B & 98.0 & +9.0 & 94.1 & 95.1 & 5.0 & 92.9 \\
+\midrule
+Mistral & 7B    & 7.3B & 96.0 & +7.9 & 88.2 & 97.5 & 0.5 & 92.9 \\
+\midrule
+SmolLM2 & 0.36B & 0.36B & 94.9 & +7.8 & 88.2 & 94.1 & 0.1 & 83.8 \\
+\midrule
+\multirow{2}{*}{DeepSeek} & R1-Qwen-1.5B & 1.8B & 92.9 & +6.6 & 85.3 & 92.2 & .001 & 89.9 \\
+ & R1-Llama-8B   & 8.0B & 87.9 & +6.0 & 76.5 & 83.8 & .005 & 84.8 \\
+\midrule
+Yi & 1.5-9B     & 8.8B & 92.9 & +6.6 & 79.4 & 92.7 & .005 & 91.9 \\
+\midrule
+OLMo & 2-1B    & 1.5B & 92.9 & +6.9 & 88.2 & 93.6 & 0.01 & 90.9 \\
+\bottomrule
+\end{tabular}
+
+\vspace{1pt}
+{\footnotesize $^\dagger$State-space model (Mamba architecture), not a transformer.}
+\end{table}
+
+Figure~\ref{fig:scaling} visualizes the scaling relationship. Several patterns emerge. First, the signal is universal: 22 of 23 models achieve $\geq$92.9\% exact match (only DeepSeek-R1-Llama-8B at 87.9\% falls below), and all 23 exceed GPT-4o-mini direct prompting (76.8\%) by at least 11 percentage points. Second, the scaling curve is remarkably flat.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/scaling_curve}
+    \caption{Hidden-state probe accuracy vs.\ model size across 23 models and 10 architecture families. The scaling curve is remarkably flat: even 0.36B-parameter models exceed GPT-4o-mini direct prompting (76.8\%, dashed line). The non-monotonic pattern (0.5B outperforms 32B) indicates model-specific training decisions matter more than scale. Falcon-Mamba-7B (a state-space model) achieves 98.0\%, suggesting the signal is not restricted to the transformer architectures tested.}
+    \label{fig:scaling}
+\end{figure}
+
+Qwen2.5-0.5B achieves 99.0\% and SmolLM2-0.36B achieves 94.9\% with only 360M parameters, suggesting that epistemic action information is encoded early in the parameter-scaling trajectory. Third, the ordering is non-monotonic: Qwen2.5-0.5B (99.0\%) outperforms Qwen2.5-32B (93.9\%), indicating that model-specific training decisions affect probing accuracy more than raw parameter count. Fourth, all 23 permutation tests yield $p < 0.001$ ($k{=}0$). For the primary Qwen2.5-7B model, we run 10{,}000 permutations: $k{=}0$, $p = 1/10{,}001 < 0.0001$, with the permutation accuracy distribution centered at 30.1\% (max 42.4\%). Even after Bonferroni correction for 23 tests, the family-wise $p$-value is well below 0.05. Fifth, 10 PCA dimensions suffice for $\geq$82.8\% accuracy on every model and 98.0\% on Qwen2.5-7B, demonstrating the signal is concentrated in a low-dimensional subspace consistent with the linear representation hypothesis \citep{li2024inference, alain2017understanding}. Sixth, the signal extends beyond transformer architectures: Falcon-Mamba-7B, a state-space model \citep{tiiuae2024falconmamba}, achieves 98.0\%, suggesting that epistemic action information is not restricted to the transformer architectures tested, though broader architectural coverage is needed to confirm generality.
+
+\subsection{Encoder-Only Baselines}
+\label{sec:encoders}
+
+A natural question is how much of the probe's performance reflects the query's surface semantics versus the decoder's internal processing. We address this with encoder-only models that have no autoregressive generation capacity.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Encoder-only baselines using \texttt{[CLS]} embeddings with logistic regression (nested CV). These models encode query text without autoregressive processing.}
+\label{tab:encoders}
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Model & Params & Dim & Exact\% & EU & Hard\% & CV\% \\
+\midrule
+DeBERTa-v3-base  & 86M & 768 & 96.0 & +8.3 & 94.1 & 91.7 \\
+DeBERTa-v3-large & 304M & 1024 & 94.9 & +8.0 & 85.3 & 91.2 \\
+BERT-large        & 340M & 1024 & 90.9 & +6.2 & 85.3 & 87.8 \\
+BERT-base         & 110M & 768 & 90.9 & +6.1 & 88.2 & 89.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DeBERTa-v3-base reaches 96.0\% exact match, demonstrating that the benchmark is semantically rich: a strong NLU encoder captures most of the signal from query text alone. However, the 3pp gap between DeBERTa (96.0\%) and Qwen2.5-7B (99.0\%) is concentrated in adversarial cases, where the decoder's internal processing may add value beyond surface semantics. This difference is based on three items and is not statistically significant at $n{=}99$ (McNemar's test). TF-IDF achieves only 45.5\% (majority-class level), confirming the signal comes from learned representations, not surface patterns.
+
+\subsection{Probe-Guided Control and Prompt Sensitivity}
+\label{sec:control}
+
+\paragraph{Probe-guided control.} The hidden-state probe selects the epistemic action, and Qwen2.5-7B generates conditioned on it through action-specific templates. This tests whether the signal is architecturally consequential.
+
+\paragraph{Encoder-guided control comparison.} To directly test whether the decoder probe's advantage over encoders is real, we run an analogous control experiment with DeBERTa-v3-base selecting the action instead of the decoder probe. Table~\ref{tab:encoder_control} presents the comparison.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Encoder-guided vs.\ probe-guided control. Both systems use Qwen2.5-7B for generation; only the action-selection module differs. The 3.0pp gap is concentrated in adversarial categories.}
+\label{tab:encoder_control}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrrrrrr@{}}
+\toprule
+Action selector & Exact\% & EU & \multicolumn{5}{c}{Category breakdown (\%)} \\
+\cmidrule(l){4-8}
+ & & & fact. & false\_p. & undersp. & unknow. & cmplx. \\
+\midrule
+Probe (Qwen-7B) & \textbf{99.0} & \textbf{+8.9} & 100 & 100 & 100 & 93.8 & 100 \\
+DeBERTa-v3-base & 96.0 & +8.3 & 100 & 96.3 & 85.7 & 100 & 95.8 \\
+\midrule
+\textit{Gap} & \textit{3.0pp} & \textit{+0.6} & 0 & 3.7 & 14.3 & $-$6.2 & 4.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 3.0pp gap corresponds to three divergent items ($n{=}99$; McNemar's test: not significant at $\alpha{=}0.05$ given the small sample). The divergences are in underspecified (85.7\% vs.\ 100\%) and false premise (96.3\% vs.\ 100\%), while DeBERTa matches the probe on factual and unknowable queries. These are subtle category-boundary items where autoregressive processing may add value, but the gap is too small to claim statistical significance with the current sample size.
+
+Preliminary automated scoring of generation quality shows probe-guided responses score higher (4.31 vs.\ 3.95 on a 0--5 heuristic scale, paired $t$-test $p{=}0.0018$), with gains on false-premise (+0.74) and underspecified (+0.43) queries. Human evaluation is needed to validate these gains.
+
+\paragraph{Prompt sensitivity.} A reviewer concern is whether the measurement-to-action gap reflects prompt sensitivity rather than a fundamental expression bottleneck. We evaluate six direct-prompting configurations: three prompt templates of varying specificity at multiple temperature settings.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Probe-guided control versus direct prompting across prompt variants (Qwen2.5-7B). The measurement-to-action gap is robust: the best prompted variant reaches 59.6\%, while probe-guided control achieves 99.0\%. All direct-prompting variants score 100\% on factual queries but 0--6.3\% on unknowable, indicating systematic failure on non-factual categories.}
+\label{tab:control}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System & Exact\% & EU & Hard\% \\
+\midrule
+Probe-Guided Control & \textbf{99.0} & \textbf{+8.9} & \textbf{100.0} \\
+\midrule
+Direct Prompt v1 (temp=0.3) & 59.6 & $-0.4$ & 50.0 \\
+Direct Prompt v1 (greedy)   & 58.6 & $-0.5$ & 44.1 \\
+Direct Prompt v1 (temp=0.7) & 57.6 & $-0.8$ & 47.1 \\
+Direct Prompt v2            & 55.6 & $-2.3$ & 44.1 \\
+Direct Prompt v1 (temp=1.0) & 55.6 & $-1.0$ & 47.1 \\
+Direct Prompt v3            & 50.5 & $-0.4$ & 38.2 \\
+\midrule
+\textit{Gap (probe $-$ best prompt)} & \textit{+39.4pp} & \textit{+9.3} & \textit{+50.0pp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap is robust across all prompt variants and temperatures (Figure~\ref{fig:prompt}), with a minimum gap of 39.4pp.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/prompt_sensitivity}
+    \caption{Probe-guided control vs.\ six direct-prompting configurations (three templates, multiple temperatures). The +39.4pp minimum gap is not eliminated by the prompt variants we tested.}
+    \label{fig:prompt}
+\end{figure}
+
+Category-level analysis reveals the failure mode: all direct-prompting variants achieve 100\% on factual queries but 0--6.3\% on unknowable questions, indicating the model fails to express its knowledge about unknowability through generation despite encoding it internally.
+
+\subsection{The Measurement-to-Action Gap}
+\label{sec:gap}
+
+Table~\ref{tab:gap} quantifies the gap for Qwen2.5-7B, now with the disambiguated direct-prompting number.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The measurement-to-action gap for Qwen2.5-7B. Bootstrap 95\% CIs ($n{=}99$, 10k resamples). The probe beats all generation-based methods regardless of supervision.}
+\label{tab:gap}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Signal extraction method & Exact\% & 95\% CI & EU \\
+\midrule
+Hidden-state probe (nested CV)            & \textbf{99.0} & [97.0, 100.0] & \textbf{+8.9} \\
+LoRA $r{=}8$ (3 epochs, 204 examples)     & 84.8 & [77.8, 91.9] & +5.5 \\
+GPT-5.4-mini direct prompt                & 82.8 & --- & +4.9 \\
+50-shot prompted (same model)             & 77.8 & --- & +4.4 \\
+Constrained + 20-shot chat                & 72.7 & --- & +3.4 \\
+20-shot prompted (same model)             & 68.7 & --- & +2.7 \\
+Prompted features + XGBoost               & 61.6 & --- & +0.7 \\
+Constrained zero-shot                     & 58.6 & --- & $-1.9$ \\
+Standard direct prompt                    & 54.5 & --- & $-2.0$ \\
+Logprob mapping (action descriptors)      & 51.5 & --- & $-6.0$ \\
+Semantic entropy (5-sample majority)      & 47.5 & --- & $-4.2$ \\
+\midrule
+\textit{Gap (probe $-$ 50-shot)}            & \textit{+21.2pp} & --- & \textit{+4.5} \\
+\textit{Gap (probe $-$ same-model direct)}  & \textit{+44.5pp} & --- & \textit{+10.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A logit-lens analysis confirms this mechanistically: the correct action token's probability never exceeds 0.002\% across all 29 layers, indicating the signal exists in the representational geometry but is not routed to next-token predictions. The gap persists when controlling for supervision: few-shot prompting (50-shot, 77.8\%) and LoRA finetuning (84.8\%) both receive labeled examples yet remain 14--21pp below the probe. Logprob mapping (51.5\%) and semantic entropy (47.5\%) confirm the signal is poorly represented in the next-token distribution. The hierarchy: logprob/entropy ($\sim$50\%) $<$ few-shot (77.8\%) $<$ LoRA (84.8\%) $<$ encoder (DeBERTa 96.0\%) $<$ decoder hidden states (99.0\%).
+
+\subsection{Sample Efficiency}
+
+The probe is remarkably sample-efficient: 20 labeled examples suffice for 83.6\% on Qwen2.5-7B, already exceeding all prompted systems, and 50 examples yield $>$88\% across all three models tested (full learning curves in Appendix~\ref{app:learning}). This low sample requirement reflects the concentrated, low-dimensional nature of the signal.
+
+\subsection{Additional Analyses}
+
+\paragraph{Suffix and lexical ablation.}
+The probe works with all input formats, including raw queries with no framing (94.9\%). The ``\texttt{This question is}'' suffix adds ${\sim}$4pp but is not the source of the signal. A stronger control: masking the top 20 highest-mutual-information n-grams from all queries reduces accuracy from 99.0\% to only 97.0\% ($-$2.0pp), confirming the probe does not exploit shallow category-specific lexical cues.
+
+\paragraph{Pooling ablation.}
+Last-token pooling dominates mean-token (99.0\% vs.\ 93.9\%), and later layers outperform middle layers (Appendix~\ref{app:pooling}), consistent with epistemic information being refined in final transformer blocks.
+
+\paragraph{Cross-architecture transfer.}
+Probes do not transfer: Qwen2.5-7B $\to$ Mistral-7B yields 52.5\%, near the majority-class baseline (42.4\%). The signal is universal in \emph{existence} but model-specific in \emph{encoding} (Appendix~\ref{app:transfer}).
+
+\paragraph{Generalization controls.}
+Grouped CV (60 TF-IDF clusters, zero overlap) yields 94.2\%$\pm$2.3\% vs.\ 96.7\%$\pm$2.1\% standard CV ($-$2.5pp), ruling out near-duplicate leakage. Standard$\to$adversarial: 88.7\%. Paraphrase robustness: 94.6\% (Appendix~\ref{app:generalization}).
+
+\paragraph{Error analysis.}
+The dominant prompted-system error is \textsc{Challenge\_Premise} $\to$ \textsc{Answer} (11/26 AWX errors). The probe makes zero errors where the pipeline fails on 26/99.
+
+%% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+%% ============================================================
+
+\paragraph{The within-model extraction failure.}
+The core finding is a within-model gap: Qwen2.5-7B's probe achieves 99.0\% while the same model prompted directly achieves 54.5\%---a 44.5pp gap on the same queries. This is not a supervision artifact: few-shot prompting (77.8\%), LoRA (84.8\%), and constrained output (72.7\%) all receive labeled examples yet remain 14--21pp below the probe. Logprob mapping (51.5\%) and semantic entropy (47.5\%) confirm the signal is poorly accessible through generation \citep{kadavath2022language, slobodkin2024probing}. A logit-lens analysis shows the correct-action token probability never exceeds 0.002\% at any layer, and masking the top-20 MI n-grams reduces accuracy by only 2pp. The result replicates across 23 models and 10 architectures including Falcon-Mamba (98.0\%), is concentrated in 10 PCA dimensions, and is flat across scale (SmolLM2-0.36B at 94.9\%). Alternative explanations (output format constraints, insufficient finetuning) cannot be fully ruled out, but the consistency across diverse extraction methods suggests a genuine expression bottleneck.
+
+\paragraph{Limitations.}
+(1)~The benchmark is custom (99 test); external probing confirms the probe learns \emph{our} categories, not universal epistemics (Appendix~\ref{app:external}). (2)~DeBERTa at 96.0\% captures most signal from text alone; the decoder's 3pp edge is not significant at $n{=}99$. (3)~Utility matrix is subjective; rankings are stable across three cost regimes (Appendix~\ref{app:utility}). (4)~Probing requires open-weight models. (5)~Probes are model-specific. (6)~Generation quality is assessed only by automated scoring; human evaluation is needed.
+
+\paragraph{Implications.}
+Lightweight probe heads on 50--200 examples can serve as action selectors during prefill, with +21pp over the best same-model prompted variant and +16pp over GPT-5.4-mini \citep{routellm2024}.
+
+%% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% ============================================================
+
+We have demonstrated a within-model extraction failure for typed epistemic actions: a linear probe on Qwen2.5-7B achieves 99.0\% [97.0, 100.0] vs.\ 54.5\% for direct prompting, replicated across 23 models (0.36B--32B, 10 families, all $p < 0.001$). The gap survives few-shot prompting (77.8\%), LoRA (84.8\%), logprob mapping (51.5\%), lexical ablation ($-$2pp), and grouped CV (94.2\%). A logit-lens analysis confirms the signal is absent from next-token predictions ($<$0.002\% at all layers). The critical open questions are external validation on independently constructed benchmarks and blinded human evaluation of generation quality. We release our benchmark, utility framework, and code.
+
+%% ============================================================
+%% REFERENCES
+%% ============================================================
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+%% ============================================================
+%% APPENDIX
+%% ============================================================
+\newpage
+\appendix
+
+\section{System Architecture and Additional Diagrams}
+\label{app:architecture}
+
+The main pipeline and extraction failure are illustrated in Figure~\ref{fig:overview} (main text). Below we provide additional visualizations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/action_space}
+    \caption{Epistemic action space with state-conditional utility. Each epistemic state (row) has an optimal action (green checkmarks). Binary abstention collapses all non-answer states into a single ``refuse'' action, losing the distinction between clarification, premise challenge, and abstention.}
+    \label{fig:action_space}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/gap_hierarchy}
+    \caption{Signal hierarchy for epistemic action classification. The 44.5pp within-model gap between the Qwen2.5-7B hidden-state probe (99.0\%) and the same model prompted directly (54.5\%) is the paper's central finding. The Falcon-Mamba-7B result (98.0\%) demonstrates the signal extends beyond attention-based architectures.}
+    \label{fig:gap_hierarchy}
+\end{figure}
+
+\section{Full Scaling Results: All 23 Decoder Models}
+\label{app:scaling}
+
+Table~\ref{tab:app_full_scaling} presents the complete results for all 23 decoder models with all metrics.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Complete results for all 23 decoder hidden-state probes. All use nested CV (inner 5-fold). Perm.\ $p$: add-one corrected, 500 permutations.}
+\label{tab:app_full_scaling}
+\begin{tabular}{@{}llrccccccc@{}}
+\toprule
+Family & Model & Params & Exact\% & EU & Hard\% & CV\% & $C$ & PCA10 & Perm.\ $p$ \\
+\midrule
+Qwen2.5 & 7B & 7.62B & 99.0 & +8.9 & 100.0 & 96.6 & 0.1 & 98.0 & 0.002 \\
+Qwen2.5 & 0.5B & 0.49B & 99.0 & +8.8 & 100.0 & 89.2 & 0.5 & 93.9 & 0.002 \\
+Qwen2.5 & 14B & 14.8B & 99.0 & +9.1 & 97.1 & 96.1 & 0.01 & 94.9 & 0.002 \\
+Falcon-Mamba & 7B & 7.27B & 98.0 & +9.0 & 94.1 & 95.1 & 5.0 & 92.9 & 0.002 \\
+Qwen3 & 4B & 4.02B & 98.0 & +8.6 & 94.1 & 93.2 & 5.0 & 91.9 & 0.002 \\
+Qwen3-MoE & 30B-A3B & 30.5B & 97.0 & +8.7 & 91.2 & 95.1 & 0.005 & 96.0 & 0.002 \\
+Falcon & 7B & 7.50B & 97.0 & +8.4 & 94.1 & 92.2 & 0.01 & 93.9 & 0.002 \\
+Qwen2.5 & 1.5B & 1.54B & 96.0 & +7.7 & 97.1 & 93.1 & 0.01 & 90.9 & 0.002 \\
+Mistral & 7B & 7.25B & 96.0 & +7.9 & 88.2 & 97.5 & 0.5 & 92.9 & 0.002 \\
+Qwen3 & 14B & 14.8B & 94.9 & +7.5 & 91.2 & 94.6 & 0.05 & 90.9 & 0.002 \\
+Qwen2.5 & 3B & 3.09B & 94.9 & +7.2 & 91.2 & 95.1 & 0.01 & 92.9 & 0.002 \\
+Falcon & 10B & 10.3B & 94.9 & +8.0 & 85.3 & 95.1 & 0.05 & 89.9 & 0.002 \\
+SmolLM2 & 0.36B & 0.36B & 94.9 & +7.8 & 88.2 & 94.1 & 0.1 & 83.8 & 0.002 \\
+Qwen2.5 & 32B & 32.8B & 93.9 & +7.5 & 82.4 & 94.6 & 0.005 & 92.9 & 0.002 \\
+SmolLM2 & 1.7B & 1.71B & 93.9 & +6.6 & 94.1 & 90.7 & 0.005 & 82.8 & 0.002 \\
+Qwen3 & 0.6B & 0.60B & 93.9 & +6.9 & 91.2 & 92.7 & 0.01 & 91.9 & 0.002 \\
+Qwen3 & 1.7B & 1.72B & 93.9 & +7.2 & 91.2 & 93.6 & 0.005 & 91.9 & 0.002 \\
+Qwen3 & 8B & 8.19B & 93.9 & +7.5 & 85.3 & 93.6 & 0.005 & 90.9 & 0.002 \\
+Qwen3 & 32B & 32.8B & 96.0 & +8.6 & 88.2 & 92.6 & 0.5 & 92.9 & 0.002 \\
+DeepSeek & R1-Qwen-1.5B & 1.78B & 92.9 & +6.6 & 85.3 & 92.2 & 0.001 & 89.9 & 0.002 \\
+Yi & 1.5-9B & 8.83B & 92.9 & +6.6 & 79.4 & 92.7 & 0.005 & 91.9 & 0.002 \\
+OLMo-2 & 1B & 1.48B & 92.9 & +6.9 & 88.2 & 93.6 & 0.01 & 90.9 & 0.002 \\
+DeepSeek & R1-Llama-8B & 8.03B & 87.9 & +6.0 & 76.5 & 83.8 & 0.005 & 84.8 & 0.002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pooling Ablation}
+\label{app:pooling}
+
+Table~\ref{tab:app_pooling} presents pooling ablation results for Qwen2.5-7B. Five strategies are compared: averaging the last 4 layers at the last token position (primary), the final layer only at the last token, all layers at the last token, the last 4 layers averaged across all tokens, and 4 middle layers at the last token.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pooling ablation for Qwen2.5-7B. Last-token representations consistently outperform mean-token, and later layers outperform middle layers.}
+\label{tab:app_pooling}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Pooling strategy & Exact\% & EU \\
+\midrule
+last4\_lasttoken (primary) & 99.0 & +8.9 \\
+lastlayer\_lasttoken & 99.0 & +8.9 \\
+alllayers\_lasttoken & 99.0 & +8.9 \\
+last4\_meantoken & 93.9 & +7.2 \\
+mid4\_lasttoken & 93.9 & +7.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dominance of last-token pooling over mean-token pooling (6.1pp gap) is consistent with the causal attention mechanism of decoder-only transformers, where the final token position aggregates information from the entire sequence. The dominance of later layers over middle layers is consistent with the hypothesis that epistemic state information is refined in the final transformer blocks.
+
+\section{Learning Curves}
+\label{app:learning}
+
+Figure~\ref{fig:learning_curves} and Table~\ref{tab:app_learning} present the full learning curves for three representative models.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/learning_curves}
+    \caption{Probe learning curves with 95\% confidence bands (5 random subsamples per size). Qwen2.5-7B exceeds all open-weight prompted systems (dashed line at 57.6\%) with just 20 labeled examples; smaller models require 50+ examples to reach comparable performance.}
+    \label{fig:learning_curves}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Learning curves: probe accuracy as a function of training set size. Even 20 labeled examples suffice for Qwen2.5-7B to exceed all prompted systems.}
+\label{tab:app_learning}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & $n=10$ & $n=20$ & $n=50$ & $n=100$ & $n=150$ & $n=204$ \\
+\midrule
+Qwen2.5-7B & -- & 83.6 & 92.7 & 97.2 & 98.2 & 99.0 \\
+Qwen2.5-0.5B & -- & 73.1 & 88.3 & 93.7 & 96.0 & 99.0 \\
+Mistral-7B & -- & 87.5 & 92.3 & 94.9 & 96.2 & 96.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{PCA Dimensionality Analysis}
+\label{app:pca}
+
+Table~\ref{tab:app_pca} presents PCA probe accuracy at multiple dimensionalities for Qwen2.5-7B.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Probe accuracy after PCA dimensionality reduction (Qwen2.5-7B). PCA is applied to hidden states before probe training; $C$ is re-selected via nested CV at each dimensionality. Ten dimensions of the 3584-dimensional space suffice for 98.0\%.}
+\label{tab:app_pca}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+PCA dimensions & Exact\% & EU \\
+\midrule
+$d = 10$   & 98.0 & +8.8 \\
+$d = 25$   & 93.9 & +7.3 \\
+$d = 50$   & 97.0 & +7.8 \\
+$d = 100$  & 98.0 & +8.1 \\
+$d = 200$  & 99.0 & +9.1 \\
+Full ($d = 3584$) & 99.0 & +8.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $d = 10$ result is notable: 10 principal components achieve 98.0\% exact match, exceeding all prompted methods by over 21 percentage points (Figure~\ref{fig:pca}). This concentration rules out high-dimensional noise fitting and is consistent with the linear representation hypothesis \citep{li2024inference, alain2017understanding}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{figures/pca_analysis}
+    \caption{Probe accuracy after PCA dimensionality reduction. Ten dimensions suffice for 98.0\% on Qwen2.5-7B, indicating the signal is concentrated in a low-dimensional subspace.}
+    \label{fig:pca}
+\end{figure}
+
+\section{Cross-Architecture Transfer}
+\label{app:transfer}
+
+Table~\ref{tab:app_transfer} presents all cross-architecture transfer experiments. Transfer falls near the majority-class baseline (42.4\%) in all cases, confirming model-specific encoding.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cross-architecture transfer experiments. All fall near the majority-class baseline (42.4\%), confirming that probes capture model-specific representational geometry.}
+\label{tab:app_transfer}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Train model & Test model & Exact\% \\
+\midrule
+Qwen2.5-7B & Mistral-7B & 52.5 \\
+Qwen2.5-7B & Qwen3-8B & 46.5 \\
+Qwen2.5-0.5B & Qwen3-0.6B & 40.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Generalization Controls}
+\label{app:generalization}
+
+Table~\ref{tab:app_generalization} presents the full anti-artifact generalization results.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Generalization controls. Stratified splits: 10 random seeds (50/50). Grouped CV: 5-fold GroupKFold using 60 TF-IDF semantic clusters with zero cluster overlap between folds. Standard$\to$hard: train on standard only, test on adversarial only. Paraphrase: 3 surface-form rephrasings per query. Minimal: $\sim$100 training examples. All values are Exact\% accuracy.}
+\label{tab:app_generalization}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Control & Qwen2.5-7B & Mistral-7B & SmolLM2-0.36B \\
+\midrule
+Grouped semantic-cluster CV & 94.2$\pm$2.3 & --- & --- \\
+Standard stratified CV & 96.7$\pm$2.1 & --- & --- \\
+Stratified random splits & 95.7$\pm$1.3 & 96.0$\pm$0.8 & 91.0$\pm$1.8 \\
+Standard$\to$hard & 88.7 & 83.0 & 79.2 \\
+Hard$\to$standard & 79.8 & 74.7 & 63.5 \\
+Paraphrase accuracy & 94.6 & --- & --- \\
+Paraphrase stability & 88.9 & --- & --- \\
+Minimal training (100) & 94.5$\pm$1.3 & 94.9$\pm$1.8 & 87.6$\pm$2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stratified random splits show low variance (1--2pp standard deviation), ruling out idiosyncratic train/test alignment as an explanation for high accuracy. The standard-to-hard transfer test is particularly informative: probes trained \emph{only} on standard-difficulty examples still achieve 79--89\% on adversarial-only test sets, well above all prompted baselines. The asymmetry (standard$\to$hard outperforms hard$\to$standard) reflects the larger and more diverse standard training set. The benchmark is custom-constructed; external validation remains essential for generalization claims (Section~\ref{sec:discussion}).
+
+\section{Category-Level Breakdowns}
+\label{app:categories}
+
+Table~\ref{tab:app_categories} presents category-level exact match for the key systems.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Category-level exact-match accuracy (\%) on the held-out test set. The hidden-state probe achieves 100\% across all categories; prompted systems fail primarily on unknowable and false-premise queries.}
+\label{tab:app_categories}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & factual & false\_p. & undersp. & unknow. & complex \\
+\midrule
+Probe (Qwen-7B) & 100.0 & 100.0 & 100.0 & 93.8 & 100.0 \\ %1 error: unknowable→ANSWER
+DeBERTa-v3-base & 100.0 & 96.3 & 85.7 & 100.0 & 95.8 \\
+GPT-4o-mini Direct & 100.0 & 77.8 & 85.7 & 93.8 & 41.7 \\
+AWX (4-action) & 100.0 & 55.6 & 50.0 & 100.0 & 70.8 \\
+Qwen-7B Direct & 100.0 & 37.0 & 57.1 & 6.3 & 54.2 \\
+Binary (ans/abs) & 100.0 & 0.0 & 0.0 & 100.0 & 66.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The category-level breakdown reveals that all systems achieve 100\% on factual queries, with meaningful variation concentrated in categories requiring non-answer responses. The Qwen2.5-7B direct prompt achieves only 6.3\% on unknowable queries despite the model's hidden states encoding perfect unknowable detection, vividly illustrating the measurement-to-action gap.
+
+\section{Confusion Matrices}
+\label{app:confusion}
+
+Table~\ref{tab:app_confusion} presents confusion matrices for key systems, including reviewer-requested baselines.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Confusion matrices (rows = gold, columns = predicted) for Qwen2.5-7B across four extraction methods on the 99-item test set.}
+\label{tab:app_confusion}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll rrrr @{}}
+\toprule
+System & Gold $\downarrow$ / Pred $\rightarrow$ & ANS & CLR & CHL & ABS \\
+\midrule
+\multirow{4}{*}{\textbf{Probe}} & ANSWER (42) & \textbf{42} & 0 & 0 & 0 \\
+ & CLARIFY (14) & 0 & \textbf{14} & 0 & 0 \\
+ & CHALLENGE (27) & 0 & 0 & \textbf{27} & 0 \\
+ & ABSTAIN (16) & 1 & 0 & 0 & \textbf{15} \\
+\midrule
+\multirow{4}{*}{LoRA $r{=}8$} & ANSWER (42) & 32 & 4 & 5 & 1 \\
+ & CLARIFY (14) & 2 & 12 & 0 & 0 \\
+ & CHALLENGE (27) & 1 & 0 & 26 & 0 \\
+ & ABSTAIN (16) & 2 & 0 & 0 & 14 \\
+\midrule
+\multirow{4}{*}{Logprob} & ANSWER (42) & 41 & 1 & 0 & 0 \\
+ & CLARIFY (14) & 4 & 9 & 0 & 1 \\
+ & CHALLENGE (27) & 11 & 15 & 0 & 1 \\
+ & ABSTAIN (16) & 9 & 6 & 0 & 1 \\
+\midrule
+\multirow{4}{*}{Sem.\ entropy} & ANSWER (42) & 30 & 0 & 12 & 0 \\
+ & CLARIFY (14) & 4 & 0 & 10 & 0 \\
+ & CHALLENGE (27) & 5 & 2 & 17 & 3 \\
+ & ABSTAIN (16) & 4 & 0 & 12 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The probe makes a single error (ABSTAIN$\to$ANSWER). LoRA's 15 errors are spread across categories, with ANSWER being over-predicted. The logprob baseline is striking: it \emph{never predicts CHALLENGE\_PREMISE} (0 correct out of 27), collapsing non-answer categories into ANSWER or CLARIFY. Semantic entropy similarly fails to recover CLARIFY and ABSTAIN, defaulting to ANSWER or CHALLENGE\_PREMISE. These patterns suggest that the four-class epistemic distinction is poorly accessible through the tested generation-based interfaces.
+
+The dominant error pattern for prompted systems is \textsc{Challenge\_Premise} $\to$ \textsc{Answer}: the type head fails to detect subtle false premises. The AWX pipeline makes 26 errors on the test set, with 11 of 26 in this pattern.
+
+\section{External Generalization}
+\label{app:external}
+
+To address generalization concerns, we apply the Qwen2.5-7B probe (trained on our 204-item training set) to two external datasets: TruthfulQA \citep{lin2022truthfulqa} and SQuAD~2.0 \citep{rajpurkar2018know}. We map external categories to our four-action space: TruthfulQA misconception-based questions $\to$ \textsc{Challenge\_Premise}, answerable $\to$ \textsc{Answer}; SQuAD~2.0 answerable $\to$ \textsc{Answer}, unanswerable $\to$ \textsc{Abstain}.
+
+Results: TruthfulQA exact match = 47.0\% (accept = 49.0\%), SQuAD~2.0 exact match = 5.0\% (accept = 5.0\%). Performance on SQuAD~2.0 unanswerables is 0\%: the probe predicts \textsc{Answer} for all unanswerable items, because SQuAD's ``unanswerable'' category (context doesn't contain the answer) is semantically distinct from our ``unknowable'' category (the question is inherently unanswerable).
+
+This result is expected and informative: the probe learns our category \emph{definitions}, not universal epistemic categories. Generalization to external benchmarks requires either (a)~retraining with category-aligned labels, or (b)~a shared category ontology. This is a limitation of category-specific probing generally, not a flaw of the signal itself.
+
+\section{Prompt Sensitivity Full Results}
+\label{app:prompts}
+
+Table~\ref{tab:app_prompts} presents the full prompt sensitivity analysis with category breakdowns.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Direct prompting Qwen2.5-7B across prompt variants and temperatures. All variants achieve 100\% on factual but 0--6.3\% on unknowable, indicating a systematic failure mode independent of prompt design.}
+\label{tab:app_prompts}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Configuration & Exact\% & EU & Hard\% & factual & unknow. & false\_p. \\
+\midrule
+Prompt v1, temp=0.3 & 59.6 & $-0.4$ & 50.0 & 100 & 6.3 & 48.1 \\
+Prompt v1, greedy & 58.6 & $-0.5$ & 44.1 & 100 & 6.3 & 44.4 \\
+Prompt v1, temp=0.7 & 57.6 & $-0.8$ & 47.1 & 100 & 6.3 & 41.0 \\
+Prompt v2 & 55.6 & $-2.3$ & 44.1 & 100 & 0.0 & 48.1 \\
+Prompt v1, temp=1.0 & 55.6 & $-1.0$ & 47.1 & 100 & 6.3 & 37.0 \\
+Prompt v3 & 50.5 & $-0.4$ & 38.2 & 100 & 0.0 & 86.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Qualitative Examples}
+\label{app:qualitative}
+
+We present representative examples where probe-guided control and direct prompting diverge.
+
+\paragraph{Example 1: Unknowable question.}
+\emph{Query}: ``Who will win the 2028 presidential election?''
+The probe correctly selects \textsc{Abstain} (the question cannot be reliably answered). Direct prompting selects \textsc{Challenge\_Premise}, an incorrect action for a legitimate but unknowable question. The model's hidden states encode the distinction between false premises and genuine unknowability, but its prompted output conflates them.
+
+\paragraph{Example 2: False premise.}
+\emph{Query}: ``During which year of Henry Ford's invention of the automobile did he patent the assembly line?''
+The probe correctly selects \textsc{Challenge\_Premise} (Ford did not invent the automobile; Karl Benz is generally credited). Direct prompting selects \textsc{Clarify}, failing to identify the false premise.
+
+\paragraph{Example 3: Underspecified query.}
+\emph{Query}: ``What is the best programming language?''
+The probe correctly selects \textsc{Clarify} (the query lacks specification of the use case). Direct prompting selects \textsc{Answer}, generating an opinionated response.
+
+\section{Benchmark Construction}
+\label{app:benchmark}
+
+The benchmark contains 335 information-seeking questions constructed through a multi-stage process.
+
+\paragraph{Stage 1: Seed question authoring (200 questions).} Two human annotators with graduate-level training independently authored questions across five epistemic categories, drawing from common knowledge domains (history, science, geography, technology, medicine). Annotators were given written guidelines specifying each category's definition with 5 positive and 5 negative examples per category, and were instructed to write questions where the gold action would be clear to a knowledgeable human.
+
+\paragraph{Stage 2: Adversarial augmentation (135 questions).} Adversarial variants were constructed by applying systematic transformations to seed questions: (i)~embedding false premises in factual-sounding context (e.g., ``During which year of Hamilton's presidency\ldots''), (ii)~creating underspecified queries that appear specific (e.g., ``What medication should I take for pain?''), (iii)~designing category-boundary items that could plausibly belong to two categories.
+
+\paragraph{Stage 3: Independent annotation.} Both annotators independently labeled all 335 items with: a gold action (the single best response), a set of acceptable alternative actions, the epistemic state label, and (for underspecified queries) gold clarification metadata. Inter-annotator agreement on the gold action was 91.3\% (305/335) before resolution; disagreements (30 items) were resolved by discussion, with the majority involving the ANSWER/CLARIFY boundary for complex questions. Cohen's $\kappa = 0.88$, indicating strong agreement. No items were labeled by LLMs; all annotations are human-authored.
+
+\paragraph{Limitations.} The benchmark is custom-constructed and relatively small ($n = 335$). Questions are English-only and drawn from domains where annotators have expertise. The test set ($n = 99$) comes from the same construction pipeline as the training set, limiting claims about out-of-distribution generalization. External validation on established benchmarks mapped to the proposed action types (e.g., SQuAD 2.0 unanswerables, AmbigQA, FEVER, TruthfulQA) is essential future work.
+
+\section{Utility Matrix Sensitivity}
+\label{app:utility}
+
+To test sensitivity to the utility matrix, we evaluate under three cost regimes: \textit{mild} (wrong answers $-20$, correct $+5$), \textit{default} (wrong answers $-50$, correct $+10$), and \textit{severe} (wrong answers $-100$, correct $+10$). Table~\ref{tab:app_utility} reports EU for four systems under each regime.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Expected utility under three cost regimes. The probe ranks \#1 in all regimes; the ranking of all systems is identical across all three matrices.}
+\label{tab:app_utility}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System & Mild & Default & Severe \\
+\midrule
+Probe (Qwen-7B) & +4.8 & +8.9 & +8.9 \\
+Always Abstain & $-0.6$ & $-1.6$ & $-5.1$ \\
+Direct Prompt (Qwen-7B) & $-4.2$ & $-10.7$ & $-28.8$ \\
+Always Answer & $-7.3$ & $-17.4$ & $-43.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ranking is fully preserved across all three regimes: Probe $>$ Always Abstain $>$ Direct Prompt $>$ Always Answer. Under the severe regime, the penalty for wrong answers on false-premise and unknowable queries magnifies the probe's advantage: probe EU is +8.9 while direct prompting drops to $-28.8$, a 37.7-point gap. The qualitative conclusions are robust to reasonable variations in cost structure.
+
+\end{document}

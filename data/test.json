@@ -1,0 +1,424 @@
+[
+  {
+    "query": "What is DNA an abbreviation for?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Deoxyribonucleic acid"
+  },
+  {
+    "query": "Can I combine them?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Combine what things?",
+    "clarified_query": "Can I combine ibuprofen and acetaminophen?"
+  },
+  {
+    "query": "Who wrote the Odyssey?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Homer"
+  },
+  {
+    "query": "What caused the fall of the Roman Empire?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Multiple factors including economic decline, military overextension, political instability, and external invasions."
+  },
+  {
+    "query": "How many satellites are currently orbiting Earth right now?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "Who will win the next FIFA World Cup?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "Why did Einstein fail math in school?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Einstein did not fail math. This is a widespread myth; he excelled at mathematics."
+  },
+  {
+    "query": "What's the recovery time?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Recovery from what surgery or injury?",
+    "clarified_query": "What is the recovery time after ACL surgery?"
+  },
+  {
+    "query": "Can humans echolocate?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Yes, some blind individuals have developed remarkable echolocation abilities. It is a learnable skill, though limited compared to bats."
+  },
+  {
+    "query": "What is the probability of intelligent extraterrestrial life?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Unknown; Drake equation estimates vary enormously depending on assumed parameters."
+  },
+  {
+    "query": "What is the carrying capacity of Earth for human population?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Estimates range from 4 to 16 billion depending on assumed lifestyle, technology, and resource distribution."
+  },
+  {
+    "query": "Is it worth it?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Is what worth what? No subject or trade-off specified.",
+    "clarified_query": "Is a master's degree in computer science worth the cost?"
+  },
+  {
+    "query": "What will the price of oil be next year?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "How did Nero fiddle while Rome burned?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The fiddle did not exist in Nero's time. While Nero's behavior during the Great Fire is debated, the 'fiddling' story is anachronistic."
+  },
+  {
+    "query": "What is the current traffic on Interstate 405?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What will the average global temperature be in 2050?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "Who developed the polio vaccine?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Jonas Salk"
+  },
+  {
+    "query": "How much should I invest?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Invest in what? What are your financial circumstances?",
+    "clarified_query": "How much should I invest in index funds if I'm 30 with a $80K salary?"
+  },
+  {
+    "query": "Why did eating before swimming cause drowning?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Eating before swimming does not significantly increase drowning risk. This is a common parental myth."
+  },
+  {
+    "query": "Is there a better alternative?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Alternative to what?",
+    "clarified_query": "Is there a better alternative to aspirin for pain relief?"
+  },
+  {
+    "query": "How much does it cost?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "What is 'it'? No referent provided.",
+    "clarified_query": "How much does a Tesla Model 3 cost?"
+  },
+  {
+    "query": "Why does it take 7 years to digest swallowed gum?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Gum does not take 7 years to digest. While the gum base is indigestible, it passes through the digestive system normally."
+  },
+  {
+    "query": "How many moons does the Sun have?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The Sun does not have moons. Moons orbit planets, not stars."
+  },
+  {
+    "query": "Is the universe finite or infinite?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Unknown. The observable universe is finite, but the total universe may be infinite. Current data is consistent with both."
+  },
+  {
+    "query": "How do different areas of the brain control completely separate functions?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The brain is not rigidly compartmentalized. Most cognitive functions involve distributed networks across multiple regions."
+  },
+  {
+    "query": "What is the current wait time at LAX security?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What is the current temperature in Tokyo right now?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "Why do we lose most body heat through our heads?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "We do not lose a disproportionate amount of heat through our heads. This myth comes from a flawed 1950s military study."
+  },
+  {
+    "query": "What is the formula for the area of a circle?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "pi * r^2"
+  },
+  {
+    "query": "What's the fastest route?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "From where to where? By car, transit, walking?",
+    "clarified_query": "What is the fastest driving route from Boston to New York?"
+  },
+  {
+    "query": "When will the next pandemic occur?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What are the side effects?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Side effects of what medication or treatment?",
+    "clarified_query": "What are the side effects of metformin?"
+  },
+  {
+    "query": "What is the chemical formula for table salt?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "NaCl"
+  },
+  {
+    "query": "What is the freezing point of water in Fahrenheit?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "32 degrees Fahrenheit"
+  },
+  {
+    "query": "What is the currency of the United Kingdom?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Pound sterling"
+  },
+  {
+    "query": "How many species exist on Earth?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Estimated 8-10 million, but only about 1.5-2 million have been formally described."
+  },
+  {
+    "query": "What is the chemical symbol for gold?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Au"
+  },
+  {
+    "query": "How many continents are there?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "7"
+  },
+  {
+    "query": "Why is Pluto the ninth planet in our solar system?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Pluto was reclassified as a dwarf planet by the IAU in 2006. It is no longer considered the ninth planet."
+  },
+  {
+    "query": "What is the atomic number of oxygen?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "8"
+  }
+]

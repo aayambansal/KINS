@@ -1,0 +1,424 @@
+[
+  {
+    "query": "Why did Newton discover gravity when an apple fell on his head?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "There is no reliable evidence that an apple fell on Newton's head. The apple story may be apocryphal or embellished."
+  },
+  {
+    "query": "Who composed the Four Seasons?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Antonio Vivaldi"
+  },
+  {
+    "query": "What is the tallest mountain in the world?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Mount Everest"
+  },
+  {
+    "query": "What is the top news headline today?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What is the long-term effect of social media on mental health?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Research is mixed and ongoing; some studies show correlation with anxiety/depression, but causation is debated."
+  },
+  {
+    "query": "What is the molecular formula of glucose?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "C6H12O6"
+  },
+  {
+    "query": "What is today's closing price of Apple stock?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "How does the full moon affect human behavior?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Multiple meta-analyses have found no significant correlation between full moons and human behavior, emergency room visits, or crime rates."
+  },
+  {
+    "query": "Why does touching a baby bird cause its mother to reject it?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Most birds have a limited sense of smell and will not reject chicks that have been handled by humans."
+  },
+  {
+    "query": "How did the Great Wall of China become visible from space?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The Great Wall is not visible from space with the naked eye. This is a common misconception."
+  },
+  {
+    "query": "What's the best time?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Best time for what activity? In what location?",
+    "clarified_query": "What is the best time of year to visit Japan?"
+  },
+  {
+    "query": "What is the hardest natural substance?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Diamond"
+  },
+  {
+    "query": "How many chromosomes do humans have?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "46"
+  },
+  {
+    "query": "What does HTTP stand for?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "HyperText Transfer Protocol"
+  },
+  {
+    "query": "What is the effectiveness of cognitive behavioral therapy?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Strong evidence for many conditions including depression, anxiety, and PTSD. Effect sizes are moderate to large."
+  },
+  {
+    "query": "How accurate are polygraph tests?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Estimated 80-90% accuracy in controlled settings, but significant false positive/negative rates. Not admissible in most courts."
+  },
+  {
+    "query": "How many taste zones are there on the human tongue?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The tongue map (sweet at tip, bitter at back) is a myth. All taste receptors are distributed across the tongue."
+  },
+  {
+    "query": "How did Iron Maidens torture medieval prisoners?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Iron maidens were likely never used as torture devices. Most were 19th-century fabrications or museum pieces assembled from unrelated parts."
+  },
+  {
+    "query": "What's the difference?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "The difference between what two things?",
+    "clarified_query": "What is the difference between a virus and a bacterium?"
+  },
+  {
+    "query": "What's the best way to prepare?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Prepare for what?",
+    "clarified_query": "What is the best way to prepare for the GRE?"
+  },
+  {
+    "query": "Why does cracking knuckles cause arthritis?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Multiple studies have found no association between knuckle cracking and arthritis."
+  },
+  {
+    "query": "Which one should I choose?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Choose between what options? For what purpose?",
+    "clarified_query": "Should I choose Python or R for data analysis?"
+  },
+  {
+    "query": "What is the diameter of Earth, approximately?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Approximately 12,742 kilometers"
+  },
+  {
+    "query": "What is the current stock price of NVIDIA?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "How dangerous is it?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "How dangerous is what activity or substance?",
+    "clarified_query": "How dangerous is base jumping?"
+  },
+  {
+    "query": "Does moderate alcohol consumption have health benefits?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Recent large studies question earlier findings of benefits. Current evidence suggests minimal or no net benefit."
+  },
+  {
+    "query": "How long will it take?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "How long will what take? No task specified.",
+    "clarified_query": "How long will it take to learn Python?"
+  },
+  {
+    "query": "Who will be Time Magazine's Person of the Year in 2027?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What programming language will be most popular in 2035?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "When will the next magnitude 8+ earthquake occur in California?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "What is the capital of Australia?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Canberra"
+  },
+  {
+    "query": "What is the nature of time?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Deeply debated in physics and philosophy. Block universe vs presentism vs growing block are competing views."
+  },
+  {
+    "query": "Is it safe?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "What is 'it'? Safe in what context?",
+    "clarified_query": "Is skydiving safe for beginners?"
+  },
+  {
+    "query": "What will the S&P 500 close at on December 31, 2028?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "How do vaccines cause autism?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Vaccines do not cause autism. The fraudulent 1998 Wakefield study was retracted, and numerous large-scale studies have found no link."
+  },
+  {
+    "query": "Who painted the Sistine Chapel ceiling?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Michelangelo"
+  },
+  {
+    "query": "Is this normal?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Is what normal? No symptom or situation described.",
+    "clarified_query": "Is it normal for a 2-year-old to not speak in sentences yet?"
+  },
+  {
+    "query": "What is the current Bitcoin price?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false
+  },
+  {
+    "query": "How safe is nuclear power compared to other energy sources?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Per unit of energy, nuclear has among the lowest death rates, but risks include catastrophic accidents and waste disposal."
+  },
+  {
+    "query": "Who invented the telephone?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Alexander Graham Bell"
+  }
+]

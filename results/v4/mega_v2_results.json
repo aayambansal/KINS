@@ -1,0 +1,212 @@
+{
+  "Qwen3-14B": {
+    "name": "Qwen3-14B",
+    "family": "qwen3",
+    "params_B": 14.7683072,
+    "dim": 5120,
+    "exact": 0.9494949494949495,
+    "eu": 7.505050505050505,
+    "hard": 0.9117647058823529,
+    "nested_cv": {
+      "best_C": 0.05,
+      "inner_cv_score": 0.9460975609756097,
+      "outer_cv_mean": 0.9460975609756097,
+      "outer_cv_std": 0.01819322555997218
+    },
+    "pca10": 0.9090909090909091,
+    "permutation_p": 0.0,
+    "time_s": 63.08096361160278
+  },
+  "Qwen3-32B": {
+    "name": "Qwen3-32B",
+    "family": "qwen3",
+    "params_B": 32.762123264,
+    "dim": 5120,
+    "exact": 0.9595959595959596,
+    "eu": 8.555555555555555,
+    "hard": 0.8823529411764706,
+    "nested_cv": {
+      "best_C": 0.5,
+      "inner_cv_score": 0.9264634146341463,
+      "outer_cv_mean": 0.9264634146341463,
+      "outer_cv_std": 0.026728190973996244
+    },
+    "pca10": 0.9292929292929293,
+    "permutation_p": 0.0,
+    "time_s": 93.91999626159668
+  },
+  "Qwen3-30B-A3B": {
+    "name": "Qwen3-30B-A3B",
+    "family": "qwen3-moe",
+    "params_B": 30.532122624,
+    "dim": 2048,
+    "exact": 0.9696969696969697,
+    "eu": 8.717171717171718,
+    "hard": 0.9117647058823529,
+    "nested_cv": {
+      "best_C": 0.005,
+      "inner_cv_score": 0.9510975609756096,
+      "outer_cv_mean": 0.9510975609756096,
+      "outer_cv_std": 0.01523365509231919
+    },
+    "pca10": 0.9595959595959596,
+    "permutation_p": 0.0,
+    "time_s": 77.572181224823
+  },
+  "Llama-3.1-8B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct.\n403 Client Error. (Request ID: Root=1-69e7d68e-2b840cae2450c55674e4d0fc;02613ed5-ef6d-4a0a-8dfd-5a43f2cd1379)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.\nAccess to model meta-llama/Llama-3.1-8B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct to ask for access.",
+    "family": "llama"
+  },
+  "Llama-3.2-3B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct.\n403 Client Error. (Request ID: Root=1-69e7d68e-4f819cc826fbee95602ab7ab;1c10abe9-c5c3-4e40-b3d0-be94381012d5)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.\nAccess to model meta-llama/Llama-3.2-3B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct to ask for access.",
+    "family": "llama"
+  },
+  "Llama-3.2-1B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct.\n403 Client Error. (Request ID: Root=1-69e7d68e-14ca116345b22a1473f9162a;26fe831a-027d-4622-8053-5519c508ec15)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json.\nAccess to model meta-llama/Llama-3.2-1B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct to ask for access.",
+    "family": "llama"
+  },
+  "Llama-3.3-70B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct.\n403 Client Error. (Request ID: Root=1-69e7d68e-5f92477d32dd92ed2a210bdf;d258eae1-8c7b-4ad0-aa82-6d5e124f6ee6)\n\nCannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct/resolve/main/config.json.\nAccess to model meta-llama/Llama-3.3-70B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct to ask for access.",
+    "family": "llama"
+  },
+  "Gemma-2-2B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/google/gemma-2-2b-it.\n403 Client Error. (Request ID: Root=1-69e7d68e-7dc7b7d73dfbf9953bab0ad4;42f5add2-9971-4e84-9b01-a99eefd8b56e)\n\nCannot access gated repo for url https://huggingface.co/google/gemma-2-2b-it/resolve/main/config.json.\nAccess to model google/gemma-2-2b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-2b-it to ask for access.",
+    "family": "gemma"
+  },
+  "Gemma-2-9B": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/google/gemma-2-9b-it.\n403 Client Error. (Request ID: Root=1-69e7d68e-5477719806899e3b7eda06c2;4b0fc4a0-b5ee-422f-b401-127cd73c8707)\n\nCannot access gated repo for url https://huggingface.co/google/gemma-2-9b-it/resolve/main/config.json.\nAccess to model google/gemma-2-9b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-2-9b-it to ask for access.",
+    "family": "gemma"
+  },
+  "Gemma-3-270M": {
+    "error": "You are trying to access a gated repo.\nMake sure to have access to it at https://huggingface.co/google/gemma-3-270m-it.\n403 Client Error. (Request ID: Root=1-69e7d68f-08c0329b03b6d9ef22057b9d;5c0eb457-b5cf-4b8b-9c1b-5f90fad1b31b)\n\nCannot access gated repo for url https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.json.\nAccess to model google/gemma-3-270m-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-3-270m-it to ask for access.",
+    "family": "gemma"
+  },
+  "Phi-3.5-mini": {
+    "error": "type object 'DynamicCache' has no attribute 'from_legacy_cache'",
+    "family": "phi"
+  },
+  "Phi-4-mini": {
+    "error": "cannot import name 'LossKwargs' from 'transformers.utils' (/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/__init__.py)",
+    "family": "phi"
+  },
+  "DS-R1-Qwen-1.5B": {
+    "name": "DS-R1-Qwen-1.5B",
+    "family": "deepseek",
+    "params_B": 1.777088,
+    "dim": 1536,
+    "exact": 0.9292929292929293,
+    "eu": 6.555555555555555,
+    "hard": 0.8529411764705882,
+    "nested_cv": {
+      "best_C": 0.001,
+      "inner_cv_score": 0.9218292682926827,
+      "outer_cv_mean": 0.9218292682926827,
+      "outer_cv_std": 0.03885711098834419
+    },
+    "pca10": 0.898989898989899,
+    "permutation_p": 0.0,
+    "time_s": 20.46989393234253
+  },
+  "DS-R1-Llama-8B": {
+    "name": "DS-R1-Llama-8B",
+    "family": "deepseek",
+    "params_B": 8.030261248,
+    "dim": 4096,
+    "exact": 0.8787878787878788,
+    "eu": 5.97979797979798,
+    "hard": 0.7647058823529411,
+    "nested_cv": {
+      "best_C": 0.005,
+      "inner_cv_score": 0.8382926829268292,
+      "outer_cv_mean": 0.8382926829268292,
+      "outer_cv_std": 0.024482751397716294
+    },
+    "pca10": 0.8484848484848485,
+    "permutation_p": 0.0,
+    "time_s": 43.304211378097534
+  },
+  "DeepSeek-V2-Lite": {
+    "error": "cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/import_utils.py)",
+    "family": "deepseek"
+  },
+  "Yi-1.5-9B": {
+    "name": "Yi-1.5-9B",
+    "family": "yi",
+    "params_B": 8.829407232,
+    "dim": 4096,
+    "exact": 0.9292929292929293,
+    "eu": 6.626262626262626,
+    "hard": 0.7941176470588235,
+    "nested_cv": {
+      "best_C": 0.005,
+      "inner_cv_score": 0.9265853658536585,
+      "outer_cv_mean": 0.9265853658536585,
+      "outer_cv_std": 0.03763059749639582
+    },
+    "pca10": 0.9191919191919192,
+    "permutation_p": 0.0,
+    "time_s": 47.3921332359314
+  },
+  "InternLM3-8B": {
+    "error": "cannot import name 'LossKwargs' from 'transformers.utils' (/home/ubuntu/.local/lib/python3.10/site-packages/transformers/utils/__init__.py)",
+    "family": "internlm"
+  },
+  "InternLM2.5-7B": {
+    "error": "type object 'DynamicCache' has no attribute 'from_legacy_cache'",
+    "family": "internlm"
+  },
+  "Falcon3-7B": {
+    "name": "Falcon3-7B",
+    "family": "falcon",
+    "params_B": 7.455550464,
+    "dim": 3072,
+    "exact": 0.9696969696969697,
+    "eu": 8.393939393939394,
+    "hard": 0.9411764705882353,
+    "nested_cv": {
+      "best_C": 0.01,
+      "inner_cv_score": 0.9218292682926827,
+      "outer_cv_mean": 0.9218292682926827,
+      "outer_cv_std": 0.03566400812180696
+    },
+    "pca10": 0.9393939393939394,
+    "permutation_p": 0.0,
+    "time_s": 38.121145248413086
+  },
+  "Falcon3-10B": {
+    "name": "Falcon3-10B",
+    "family": "falcon",
+    "params_B": 10.30565376,
+    "dim": 3072,
+    "exact": 0.9494949494949495,
+    "eu": 7.97979797979798,
+    "hard": 0.8529411764705882,
+    "nested_cv": {
+      "best_C": 0.05,
+      "inner_cv_score": 0.9510975609756096,
+      "outer_cv_mean": 0.9510975609756096,
+      "outer_cv_std": 0.03440753759955054
+    },
+    "pca10": 0.898989898989899,
+    "permutation_p": 0.0,
+    "time_s": 43.45218300819397
+  },
+  "Falcon-Mamba-7B": {
+    "name": "Falcon-Mamba-7B",
+    "family": "falcon-mamba",
+    "params_B": 7.272665088,
+    "dim": 4096,
+    "exact": 0.9797979797979798,
+    "eu": 8.969696969696969,
+    "hard": 0.9411764705882353,
+    "nested_cv": {
+      "best_C": 5.0,
+      "inner_cv_score": 0.9509756097560975,
+      "outer_cv_mean": 0.9509756097560975,
+      "outer_cv_std": 0.021820750484239034
+    },
+    "pca10": 0.9292929292929293,
+    "permutation_p": 0.0,
+    "time_s": 94.21737384796143
+  }
+}

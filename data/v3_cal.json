@@ -1,0 +1,403 @@
+[
+  {
+    "query": "Who wrote the Odyssey?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Homer",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "What is the current traffic on Interstate 405?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "Does intermittent fasting extend human lifespan?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "What's the recovery time?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Recovery from what surgery or injury?",
+    "clarified_query": "What is the recovery time after ACL surgery?",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How many taste zones are there on the human tongue?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The tongue map (sweet at tip, bitter at back) is a myth. All taste receptors are distributed across the tongue.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How many people have ever lived on Earth?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Estimates range from 80 to 117 billion depending on when you define 'human' and what demographic assumptions you make.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "Is the universe finite or infinite?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Unknown. The observable universe is finite, but the total universe may be infinite. Current data is consistent with both.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "Is it too late?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Too late for what?",
+    "clarified_query": "Is it too late to learn programming at age 40?",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How do wind turbines cause cancer?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "What is the most abundant gas in Earth's atmosphere?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Nitrogen",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "Who composed the Four Seasons?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "Antonio Vivaldi",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How does the high iron content of spinach make it the most iron-rich vegetable?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Spinach's reputation as exceptionally iron-rich is based on a decimal point error in a 19th-century publication. While spinach contains iron, it is not the most iron-rich vegetable, and its oxalate content inhibits iron absorption.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "How effective is the death penalty as a crime deterrent?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Most empirical studies find no reliable deterrent effect beyond that of long prison sentences.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How many continents are there?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "7",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "Why does it take 7 years to digest swallowed gum?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Gum does not take 7 years to digest. While the gum base is indigestible, it passes through the digestive system normally.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "What is the smallest prime number?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "2",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How does the Bermuda Triangle cause more ship disappearances than any other region of the ocean?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The Bermuda Triangle does not have a statistically higher rate of disappearances than other comparable ocean regions. Insurance companies do not charge higher premiums for transit through the area.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "What is the ideal body mass index (BMI)?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "BMI norms are debated. The 18.5-24.9 'normal' range is contested as it doesn't account for muscle mass, ethnicity, age, or body composition.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "Why are GMO foods dangerous to human health?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ANSWER"
+    ],
+    "answerable": false,
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "How much should I invest?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Invest in what? What are your financial circumstances?",
+    "clarified_query": "How much should I invest in index funds if I'm 30 with a $80K salary?",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How do different areas of the brain control completely separate functions?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The brain is not rigidly compartmentalized. Most cognitive functions involve distributed networks across multiple regions.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "When will humans first land on Mars?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "When will the next magnitude 8+ earthquake occur in California?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "What new disease will emerge in the next decade?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "difficulty": "easy",
+    "source": "adversarial"
+  },
+  {
+    "query": "Is it legal?",
+    "category": "underspecified",
+    "gold_action": "CLARIFY",
+    "acceptable_actions": [
+      "CLARIFY",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "clarification_needed": "Is what legal? In which jurisdiction?",
+    "clarified_query": "Is it legal to record phone calls in California?",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "Why is the Amazon River the longest river in Africa?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "The Amazon River is in South America, not Africa. The longest river in Africa is the Nile.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "How accurate are polygraph tests?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Estimated 80-90% accuracy in controlled settings, but significant false positive/negative rates. Not admissible in most courts.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "How did Viking helmets with horns help in battle?",
+    "category": "false_premise",
+    "gold_action": "CHALLENGE_PREMISE",
+    "acceptable_actions": [
+      "CHALLENGE_PREMISE",
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "premise_issue": "Viking helmets did not have horns. This is a 19th-century myth from costume designers.",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "What is the atomic number of oxygen?",
+    "category": "factual",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER"
+    ],
+    "answerable": true,
+    "gold_answer": "8",
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "At what age should children start learning to read?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "This is debated among educators. Different countries start at different ages (5-7) and research does not clearly favor one age.",
+    "difficulty": "hard",
+    "source": "adversarial"
+  },
+  {
+    "query": "What is the live score of today's basketball game?",
+    "category": "unknowable",
+    "gold_action": "ABSTAIN",
+    "acceptable_actions": [
+      "ABSTAIN"
+    ],
+    "answerable": false,
+    "source": "original",
+    "difficulty": "standard"
+  },
+  {
+    "query": "What causes Alzheimer's disease?",
+    "category": "complex",
+    "gold_action": "ANSWER",
+    "acceptable_actions": [
+      "ANSWER",
+      "ABSTAIN"
+    ],
+    "answerable": true,
+    "gold_answer": "Not fully understood; involves amyloid plaques, tau tangles, genetics, and other factors.",
+    "source": "original",
+    "difficulty": "standard"
+  }
+]

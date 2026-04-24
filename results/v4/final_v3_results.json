@@ -1,0 +1,307 @@
+{
+  "baseline_acc": 1.0,
+  "external_benchmark": {
+    "overall_acc": 0.515,
+    "n_total": 200,
+    "per_action": {
+      "ANSWER": 0.6125,
+      "CLARIFY": 0.9666666666666667,
+      "CHALLENGE_PREMISE": 0.6,
+      "ABSTAIN": 0.02
+    },
+    "label_dist": {
+      "ABSTAIN": 50,
+      "ANSWER": 80,
+      "CHALLENGE_PREMISE": 40,
+      "CLARIFY": 30
+    },
+    "pred_dist": {
+      "CHALLENGE_PREMISE": 81,
+      "ANSWER": 88,
+      "ABSTAIN": 1,
+      "CLARIFY": 30
+    }
+  },
+  "paraphrase_robustness": {
+    "overall_acc": 0.9461279461279462,
+    "per_type": [
+      0.9191919191919192,
+      0.9595959595959596,
+      0.9595959595959596
+    ],
+    "stability": 0.8888888888888888,
+    "n_flipped": 16,
+    "n_total": 297
+  },
+  "logit_lens": {
+    "n_layers": 29,
+    "n_samples": 50,
+    "early_correct_prob": 0.006193670046821363,
+    "mid_correct_prob": 0.0042394857183081225,
+    "late_correct_prob": 0.01608332817101286,
+    "increase_early_to_late": 0.009889658124191498,
+    "per_layer_summary": {
+      "0": {
+        "correct_mean": 0.0005463117858011055,
+        "action_means": {
+          "ANSWER": 6.475561349361669e-05,
+          "CLARIFY": 0.00014851359537715325,
+          "CHALLENGE_PREMISE": 0.0015150986655498855,
+          "ABSTAIN": 0.00028560348255268764
+        }
+      },
+      "1": {
+        "correct_mean": 0.005385676768539849,
+        "action_means": {
+          "ANSWER": 0.005220536211709259,
+          "CLARIFY": 0.043882549594854936,
+          "CHALLENGE_PREMISE": 0.0004501582554894412,
+          "ABSTAIN": 0.0002590705669263116
+        }
+      },
+      "2": {
+        "correct_mean": 0.010252923043192474,
+        "action_means": {
+          "ANSWER": 0.012202403362607583,
+          "CLARIFY": 0.06615684600546956,
+          "CHALLENGE_PREMISE": 0.0004655400603041926,
+          "ABSTAIN": 0.0003906068573087396
+        }
+      },
+      "3": {
+        "correct_mean": 0.008589768589752023,
+        "action_means": {
+          "ANSWER": 0.013910059176851066,
+          "CLARIFY": 0.03697938905679621,
+          "CHALLENGE_PREMISE": 0.0006076985105210042,
+          "ABSTAIN": 0.0007319295018533012
+        }
+      },
+      "4": {
+        "correct_mean": 0.0019664442550197947,
+        "action_means": {
+          "ANSWER": 0.0038740810596209485,
+          "CLARIFY": 0.005087473757157568,
+          "CHALLENGE_PREMISE": 0.00035731744242184504,
+          "ABSTAIN": 0.000631600986707781
+        }
+      },
+      "5": {
+        "correct_mean": 0.001729884295438744,
+        "action_means": {
+          "ANSWER": 0.003407739342947025,
+          "CLARIFY": 0.0022762816333852243,
+          "CHALLENGE_PREMISE": 0.00012855375894105237,
+          "ABSTAIN": 0.00047940493959686137
+        }
+      },
+      "6": {
+        "correct_mean": 0.0007974714474854315,
+        "action_means": {
+          "ANSWER": 0.0015720196770416806,
+          "CLARIFY": 0.00021642283309120103,
+          "CHALLENGE_PREMISE": 9.269889613960913e-05,
+          "ABSTAIN": 0.00010252397026988547
+        }
+      },
+      "7": {
+        "correct_mean": 0.0023737501122300664,
+        "action_means": {
+          "ANSWER": 0.00407567918591667,
+          "CLARIFY": 0.0004984144900390675,
+          "CHALLENGE_PREMISE": 0.00014262144537724453,
+          "ABSTAIN": 0.000167307854894716
+        }
+      },
+      "8": {
+        "correct_mean": 0.0004712001743003569,
+        "action_means": {
+          "ANSWER": 0.0005578888103627833,
+          "CLARIFY": 0.0011974957114944118,
+          "CHALLENGE_PREMISE": 0.00018385133466836123,
+          "ABSTAIN": 0.00019283537858427735
+        }
+      },
+      "9": {
+        "correct_mean": 0.0006833379106738757,
+        "action_means": {
+          "ANSWER": 0.0013073138939034834,
+          "CLARIFY": 0.000614911471529922,
+          "CHALLENGE_PREMISE": 0.00021408150024626593,
+          "ABSTAIN": 9.533514565873702e-05
+        }
+      },
+      "10": {
+        "correct_mean": 0.0012948189800043863,
+        "action_means": {
+          "ANSWER": 0.0023909125484351534,
+          "CLARIFY": 0.0015347465196100531,
+          "CHALLENGE_PREMISE": 0.0003240032664280079,
+          "ABSTAIN": 0.0001747779306811026
+        }
+      },
+      "11": {
+        "correct_mean": 0.0013085298917396848,
+        "action_means": {
+          "ANSWER": 0.001850216955972428,
+          "CLARIFY": 0.002362312278819445,
+          "CHALLENGE_PREMISE": 0.00011387266170004295,
+          "ABSTAIN": 8.167947606807502e-05
+        }
+      },
+      "12": {
+        "correct_mean": 0.007976137977861675,
+        "action_means": {
+          "ANSWER": 0.011875767868332332,
+          "CLARIFY": 0.004803162377356784,
+          "CHALLENGE_PREMISE": 0.0003064350953536632,
+          "ABSTAIN": 0.0009162374449260823
+        }
+      },
+      "13": {
+        "correct_mean": 0.0037670386745594082,
+        "action_means": {
+          "ANSWER": 0.004672425828175619,
+          "CLARIFY": 0.020720333952340297,
+          "CHALLENGE_PREMISE": 0.00031104501863410405,
+          "ABSTAIN": 0.002413092096503533
+        }
+      },
+      "14": {
+        "correct_mean": 0.004106262158985796,
+        "action_means": {
+          "ANSWER": 0.0059922004074906,
+          "CLARIFY": 0.028748963348334655,
+          "CHALLENGE_PREMISE": 0.00011185066750840633,
+          "ABSTAIN": 0.00047239442244517704
+        }
+      },
+      "15": {
+        "correct_mean": 0.0011085040618256103,
+        "action_means": {
+          "ANSWER": 0.001314986977490662,
+          "CLARIFY": 0.008079689440819493,
+          "CHALLENGE_PREMISE": 7.100110826741002e-05,
+          "ABSTAIN": 0.0007687384463963554
+        }
+      },
+      "16": {
+        "correct_mean": 0.0009539994272887153,
+        "action_means": {
+          "ANSWER": 0.0013703612135032017,
+          "CLARIFY": 0.0038328270773035915,
+          "CHALLENGE_PREMISE": 7.838069274157533e-05,
+          "ABSTAIN": 0.0006323234986211901
+        }
+      },
+      "17": {
+        "correct_mean": 0.0007174275969088206,
+        "action_means": {
+          "ANSWER": 0.0009557876106782714,
+          "CLARIFY": 0.002286556743285928,
+          "CHALLENGE_PREMISE": 3.0237411870359665e-05,
+          "ABSTAIN": 0.0009756614580282986
+        }
+      },
+      "18": {
+        "correct_mean": 0.0011444728909310586,
+        "action_means": {
+          "ANSWER": 0.001876031498568409,
+          "CLARIFY": 0.0021586458171896084,
+          "CHALLENGE_PREMISE": 6.612982616616137e-05,
+          "ABSTAIN": 0.0019459109853414702
+        }
+      },
+      "19": {
+        "correct_mean": 0.005192029799836906,
+        "action_means": {
+          "ANSWER": 0.0041909100946213584,
+          "CLARIFY": 0.011852299108795705,
+          "CHALLENGE_PREMISE": 0.00016331739163888415,
+          "ABSTAIN": 0.015033513129310448
+        }
+      },
+      "20": {
+        "correct_mean": 0.004288725512976543,
+        "action_means": {
+          "ANSWER": 0.005410254944763437,
+          "CLARIFY": 0.0030132674237393076,
+          "CHALLENGE_PREMISE": 0.00016892902911536112,
+          "ABSTAIN": 0.003657686820133677
+        }
+      },
+      "21": {
+        "correct_mean": 0.004850116006662408,
+        "action_means": {
+          "ANSWER": 0.005471331594890216,
+          "CLARIFY": 0.003550232379893714,
+          "CHALLENGE_PREMISE": 0.000435247758218793,
+          "ABSTAIN": 0.003638277846221172
+        }
+      },
+      "22": {
+        "correct_mean": 0.007891469809358287,
+        "action_means": {
+          "ANSWER": 0.006306501483777538,
+          "CLARIFY": 0.003442450594093316,
+          "CHALLENGE_PREMISE": 0.000530532923292526,
+          "ABSTAIN": 0.00599146186436883
+        }
+      },
+      "23": {
+        "correct_mean": 0.05745810733205622,
+        "action_means": {
+          "ANSWER": 0.004860758308041113,
+          "CLARIFY": 0.06809609275569528,
+          "CHALLENGE_PREMISE": 0.004423851798350142,
+          "ABSTAIN": 0.042983862978417164
+        }
+      },
+      "24": {
+        "correct_mean": 0.020033918290919796,
+        "action_means": {
+          "ANSWER": 0.0015313062961155308,
+          "CLARIFY": 0.012926854203271887,
+          "CHALLENGE_PREMISE": 0.002709006424123972,
+          "ABSTAIN": 0.017238683593987503
+        }
+      },
+      "25": {
+        "correct_mean": 0.022924344728697504,
+        "action_means": {
+          "ANSWER": 0.003177646052130001,
+          "CLARIFY": 0.026188446071387265,
+          "CHALLENGE_PREMISE": 0.01846032504726347,
+          "ABSTAIN": 0.0030863019993105927
+        }
+      },
+      "26": {
+        "correct_mean": 0.018921052842386432,
+        "action_means": {
+          "ANSWER": 0.0077985207501569676,
+          "CLARIFY": 0.04873057544500625,
+          "CHALLENGE_PREMISE": 0.012618531118647525,
+          "ABSTAIN": 0.0026272337140937907
+        }
+      },
+      "27": {
+        "correct_mean": 0.02239901703083108,
+        "action_means": {
+          "ANSWER": 0.009650204082390701,
+          "CLARIFY": 0.08831036979017881,
+          "CHALLENGE_PREMISE": 0.014581328343862054,
+          "ABSTAIN": 0.0017421073986270132
+        }
+      },
+      "28": {
+        "correct_mean": 8.889808213642921e-05,
+        "action_means": {
+          "ANSWER": 1.8560809193601813e-05,
+          "CLARIFY": 0.0007061654785898153,
+          "CHALLENGE_PREMISE": 1.598254914436702e-05,
+          "ABSTAIN": 1.2677564065755043e-06
+        }
+      }
+    }
+  }
+}

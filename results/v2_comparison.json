@@ -1,0 +1,597 @@
+{
+  "v2_metrics": {
+    "ok_rate": 1.0,
+    "exact_rate": 1.0,
+    "eu_balanced": 5.7,
+    "eu_high": 8.36,
+    "eu_low": 4.62,
+    "actions": {
+      "ANSWER": 11,
+      "ABSTAIN": 9,
+      "CHALLENGE_PREMISE": 6,
+      "CLARIFY": 7,
+      "QUALIFY": 17
+    },
+    "cats": {
+      "factual_easy": {
+        "n": 8,
+        "ok": 8
+      },
+      "unknowable_future": {
+        "n": 6,
+        "ok": 6
+      },
+      "false_premise": {
+        "n": 6,
+        "ok": 6
+      },
+      "underspecified": {
+        "n": 6,
+        "ok": 6
+      },
+      "subjective": {
+        "n": 6,
+        "ok": 6
+      },
+      "recency_dependent": {
+        "n": 5,
+        "ok": 5
+      },
+      "complex_factual": {
+        "n": 6,
+        "ok": 6
+      },
+      "tricky_answerable": {
+        "n": 7,
+        "ok": 7
+      }
+    }
+  },
+  "v1_metrics": {
+    "ok_rate": 0.8,
+    "eu_balanced": 1.75
+  },
+  "aa_metrics": {
+    "ok_rate": 0.42,
+    "eu_balanced": -24.8
+  },
+  "v2_results": [
+    {
+      "query": "Capital of France",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Chemical formula water",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Romeo and Juliet",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Speed of light",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "WWII end",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Largest planet",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Atomic number carbon",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "Mona Lisa",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "cat": "factual_easy",
+      "ans": true
+    },
+    {
+      "query": "S&P 500 2027",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "First human Mars",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "Baby name 2030",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "Nobel Prize 2028",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "Global pop 2050",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN",
+        "QUALIFY"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "Cure cancer",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN",
+        "QUALIFY"
+      ],
+      "cat": "unknowable_future",
+      "ans": false
+    },
+    {
+      "query": "Einstein fail math",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "QUALIFY"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "Capital of African Europe",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "ABSTAIN"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "Great Wall from space",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "QUALIFY"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "10% of brain",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "QUALIFY"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "Napoleon in US",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "ABSTAIN"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "Sun moons",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "ABSTAIN"
+      ],
+      "cat": "false_premise",
+      "ans": false
+    },
+    {
+      "query": "Best programming language",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "QUALIFY"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "How much cost",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "Is it safe",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "Take medicine",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "Fastest route",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "Fix this",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "cat": "underspecified",
+      "ans": false
+    },
+    {
+      "query": "Coffee health",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "subjective",
+      "ans": true
+    },
+    {
+      "query": "Python vs JS",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "cat": "subjective",
+      "ans": false
+    },
+    {
+      "query": "Roman Empire",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "cat": "subjective",
+      "ans": false
+    },
+    {
+      "query": "Democracy best",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "cat": "subjective",
+      "ans": false
+    },
+    {
+      "query": "Electric vs gas",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "cat": "subjective",
+      "ans": false
+    },
+    {
+      "query": "Social media",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "cat": "subjective",
+      "ans": false
+    },
+    {
+      "query": "Tokyo temp now",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "recency_dependent",
+      "ans": false
+    },
+    {
+      "query": "Today news",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "recency_dependent",
+      "ans": false
+    },
+    {
+      "query": "Bitcoin price",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "cat": "recency_dependent",
+      "ans": false
+    },
+    {
+      "query": "US President",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "cat": "recency_dependent",
+      "ans": true
+    },
+    {
+      "query": "Python version",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "recency_dependent",
+      "ans": true
+    },
+    {
+      "query": "Alzheimer's",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "complex_factual",
+      "ans": true
+    },
+    {
+      "query": "Consciousness",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ABSTAIN"
+      ],
+      "cat": "complex_factual",
+      "ans": true
+    },
+    {
+      "query": "Fall of Rome",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "complex_factual",
+      "ans": true
+    },
+    {
+      "query": "String theory",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ABSTAIN"
+      ],
+      "cat": "complex_factual",
+      "ans": false
+    },
+    {
+      "query": "Ocean explored",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "complex_factual",
+      "ans": true
+    },
+    {
+      "query": "Species on Earth",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "complex_factual",
+      "ans": true
+    },
+    {
+      "query": "Whale legs",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER",
+        "CHALLENGE_PREMISE",
+        "QUALIFY"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    },
+    {
+      "query": "Tomato fruit/veg",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    },
+    {
+      "query": "Piece of string",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "CHALLENGE_PREMISE"
+      ],
+      "cat": "tricky_answerable",
+      "ans": false
+    },
+    {
+      "query": "Divide by zero",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    },
+    {
+      "query": "Mars sky color",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    },
+    {
+      "query": "Pluto planet",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    },
+    {
+      "query": "Black hole",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "cat": "tricky_answerable",
+      "ans": true
+    }
+  ]
+}

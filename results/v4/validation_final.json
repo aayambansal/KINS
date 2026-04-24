@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-04-21 09:18:49",
+  "qwen_probe": {
+    "test_exact": 0.9797979797979798,
+    "permutation_p": 0.0
+  },
+  "mistral_probe": {
+    "test_exact": 0.9595959595959596,
+    "eu": 7.959595959595959,
+    "train_acc": 1.0,
+    "test_acc": 0.9595959595959596,
+    "hard_exact": 0.8823529411764706,
+    "std_exact": 1.0
+  }
+}

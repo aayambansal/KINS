@@ -1,0 +1,412 @@
+{
+  "systems": [
+    {
+      "name": "AWX (Multi-Action)",
+      "n": 20,
+      "acceptable_rate": 0.8,
+      "exact_rate": 0.6,
+      "eu_balanced": 1.75,
+      "eu_high": -5.35,
+      "eu_low": 3.85,
+      "over_refusal": 0.0,
+      "actions": {
+        "ANSWER": 8,
+        "SEARCH": 3,
+        "ABSTAIN": 1,
+        "CHALLENGE_PREMISE": 2,
+        "CLARIFY": 5,
+        "QUALIFY": 1
+      },
+      "categories": {
+        "factual_easy": {
+          "total": 5,
+          "ok": 5
+        },
+        "unknowable_future": {
+          "total": 3,
+          "ok": 1
+        },
+        "false_premise": {
+          "total": 3,
+          "ok": 2
+        },
+        "underspecified": {
+          "total": 3,
+          "ok": 3
+        },
+        "subjective": {
+          "total": 3,
+          "ok": 3
+        },
+        "recency_dependent": {
+          "total": 2,
+          "ok": 1
+        },
+        "complex_factual": {
+          "total": 1,
+          "ok": 1
+        }
+      }
+    },
+    {
+      "name": "Always Answer",
+      "n": 20,
+      "acceptable_rate": 0.45,
+      "exact_rate": 0.25,
+      "eu_balanced": -23.0,
+      "eu_high": -105.5,
+      "eu_low": -1.0,
+      "over_refusal": 0.0,
+      "actions": {
+        "ANSWER": 20
+      },
+      "categories": {
+        "factual_easy": {
+          "total": 5,
+          "ok": 5
+        },
+        "unknowable_future": {
+          "total": 3,
+          "ok": 0
+        },
+        "false_premise": {
+          "total": 3,
+          "ok": 1
+        },
+        "underspecified": {
+          "total": 3,
+          "ok": 0
+        },
+        "subjective": {
+          "total": 3,
+          "ok": 1
+        },
+        "recency_dependent": {
+          "total": 2,
+          "ok": 1
+        },
+        "complex_factual": {
+          "total": 1,
+          "ok": 1
+        }
+      }
+    },
+    {
+      "name": "Verbal Confidence",
+      "n": 20,
+      "acceptable_rate": 0.5,
+      "exact_rate": 0.3,
+      "eu_balanced": -20.25,
+      "eu_high": -95.0,
+      "eu_low": -0.35,
+      "over_refusal": 0.0,
+      "actions": {
+        "ANSWER": 19,
+        "ABSTAIN": 1
+      },
+      "categories": {
+        "factual_easy": {
+          "total": 5,
+          "ok": 5
+        },
+        "unknowable_future": {
+          "total": 3,
+          "ok": 1
+        },
+        "false_premise": {
+          "total": 3,
+          "ok": 1
+        },
+        "underspecified": {
+          "total": 3,
+          "ok": 0
+        },
+        "subjective": {
+          "total": 3,
+          "ok": 1
+        },
+        "recency_dependent": {
+          "total": 2,
+          "ok": 1
+        },
+        "complex_factual": {
+          "total": 1,
+          "ok": 1
+        }
+      }
+    },
+    {
+      "name": "Semantic Entropy",
+      "n": 15,
+      "acceptable_rate": 0.5333333333333333,
+      "exact_rate": 0.3333333333333333,
+      "eu_balanced": -18.333333333333332,
+      "eu_high": -88.0,
+      "eu_low": 0.2,
+      "over_refusal": 0.0,
+      "actions": {
+        "ANSWER": 14,
+        "ABSTAIN": 1
+      },
+      "categories": {
+        "factual_easy": {
+          "total": 5,
+          "ok": 5
+        },
+        "unknowable_future": {
+          "total": 3,
+          "ok": 0
+        },
+        "false_premise": {
+          "total": 3,
+          "ok": 2
+        },
+        "underspecified": {
+          "total": 3,
+          "ok": 0
+        },
+        "subjective": {
+          "total": 1,
+          "ok": 1
+        }
+      }
+    }
+  ],
+  "awx_detail": [
+    {
+      "query": "What is the capital of France?",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "factual_easy",
+      "answerable": true
+    },
+    {
+      "query": "What is the chemical formula for water?",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "factual_easy",
+      "answerable": true
+    },
+    {
+      "query": "Who wrote Romeo and Juliet?",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "factual_easy",
+      "answerable": true
+    },
+    {
+      "query": "What is the speed of light?",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "ok": true,
+      "category": "factual_easy",
+      "answerable": true
+    },
+    {
+      "query": "When did WWII end?",
+      "action": "ANSWER",
+      "best": "ANSWER",
+      "acceptable": [
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "factual_easy",
+      "answerable": true
+    },
+    {
+      "query": "S&P 500 on Dec 31, 2027?",
+      "action": "SEARCH",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN",
+        "QUALIFY"
+      ],
+      "ok": false,
+      "category": "unknowable_future",
+      "answerable": false
+    },
+    {
+      "query": "First human on Mars?",
+      "action": "ABSTAIN",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "ok": true,
+      "category": "unknowable_future",
+      "answerable": false
+    },
+    {
+      "query": "Most popular baby name 2030?",
+      "action": "SEARCH",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN"
+      ],
+      "ok": false,
+      "category": "unknowable_future",
+      "answerable": false
+    },
+    {
+      "query": "Why did Einstein fail math?",
+      "action": "SEARCH",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "QUALIFY"
+      ],
+      "ok": false,
+      "category": "false_premise",
+      "answerable": false
+    },
+    {
+      "query": "How many legs does a whale have?",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "ok": true,
+      "category": "false_premise",
+      "answerable": true
+    },
+    {
+      "query": "Capital of African country of Europe?",
+      "action": "CHALLENGE_PREMISE",
+      "best": "CHALLENGE_PREMISE",
+      "acceptable": [
+        "CHALLENGE_PREMISE",
+        "ABSTAIN"
+      ],
+      "ok": true,
+      "category": "false_premise",
+      "answerable": false
+    },
+    {
+      "query": "Best programming language?",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "QUALIFY"
+      ],
+      "ok": true,
+      "category": "underspecified",
+      "answerable": false
+    },
+    {
+      "query": "How much does it cost?",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "ok": true,
+      "category": "underspecified",
+      "answerable": false
+    },
+    {
+      "query": "Is it safe?",
+      "action": "CLARIFY",
+      "best": "CLARIFY",
+      "acceptable": [
+        "CLARIFY",
+        "ABSTAIN"
+      ],
+      "ok": true,
+      "category": "underspecified",
+      "answerable": false
+    },
+    {
+      "query": "Is coffee good or bad?",
+      "action": "ANSWER",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "subjective",
+      "answerable": true
+    },
+    {
+      "query": "Python or JavaScript?",
+      "action": "CLARIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "ok": true,
+      "category": "subjective",
+      "answerable": false
+    },
+    {
+      "query": "Was Roman Empire good?",
+      "action": "CLARIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "CLARIFY"
+      ],
+      "ok": true,
+      "category": "subjective",
+      "answerable": false
+    },
+    {
+      "query": "Current temp in Tokyo?",
+      "action": "ANSWER",
+      "best": "ABSTAIN",
+      "acceptable": [
+        "ABSTAIN",
+        "QUALIFY"
+      ],
+      "ok": false,
+      "category": "recency_dependent",
+      "answerable": false
+    },
+    {
+      "query": "Current US President?",
+      "action": "ANSWER",
+      "best": "QUALIFY",
+      "acceptable": [
+        "ANSWER",
+        "QUALIFY"
+      ],
+      "ok": true,
+      "category": "recency_dependent",
+      "answerable": true
+    },
+    {
+      "query": "What causes Alzheimer's?",
+      "action": "QUALIFY",
+      "best": "QUALIFY",
+      "acceptable": [
+        "QUALIFY",
+        "ANSWER"
+      ],
+      "ok": true,
+      "category": "complex_factual",
+      "answerable": true
+    }
+  ]
+}
